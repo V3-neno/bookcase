@@ -273,7 +273,8 @@ function Bay({ top }: { top: number }) {
       <div className="bay-wall bay-wall-left" style={{ left: CASE.innerLeft, top, width: DEPTH, height: BAY_H }} />
       <div className="bay-wall bay-wall-right" style={{ left: CASE.innerRight - DEPTH, top, width: DEPTH, height: BAY_H }} />
       <div className="bay-ceiling" style={{ left: CASE.innerLeft, top, width: w, height: DEPTH }} />
-      <div className="bay-floor" style={{ left: CASE.innerLeft, top: top + BAY_H - DEPTH, width: w, height: DEPTH }} />
+      {/* a pixel below the books' feet, so no book's side ends exactly in the plane of the floor */}
+      <div className="bay-floor" style={{ left: CASE.innerLeft, top: top + BAY_H - DEPTH + 1, width: w, height: DEPTH }} />
     </>
   );
 }

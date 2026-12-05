@@ -267,7 +267,8 @@ a {
 }
 .filler-spine {
   inset: 0;
-  transform: translateZ(calc(var(--d) / 2));
+  /* in front of where the covers begin, as for the reviewed books' spines */
+  transform: translateZ(calc(var(--d) / 2 + 1px));
   border-radius: 3px 3px 1px 1px / 5px 5px 1px 1px;
   background-color: var(--cloth);
   background-size: 100% 100%, 100% 100%, 128px 128px;
@@ -590,7 +591,10 @@ a {
   left: calc((var(--w) - var(--d)) / 2);
   width: var(--d);
   height: var(--h);
-  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  /* a hair in front of where the covers begin: a cover that starts exactly in the plane of the next
+     book's spine leaves the browser to guess which is in front, and some guess wrong (a book's side
+     drawn over its neighbour's spine). The hair is half a percent of the height, at any size. */
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 + var(--h) * 0.005));
 }
 /* the shelf spine, drawn at shelf size and scaled up with the book: identical at the hand-over */
 .fb-spine-inner {

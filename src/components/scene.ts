@@ -27,7 +27,9 @@ export const CASE = {
 export const BAY_H = 244;
 export const BAYS = [30, 300, 570];
 
-/** The kinds of shelf book and how far back their spines stand */
+/** Room between the books and the side walls */
+const WALL_GAP = 10;
+/** How far back the reviewed books' spines stand */
 const FRONT_REVIEWED = -6;
 /** Cover width to height: the same as the book in hand and the open book (bookLayout) */
 export const COVER_RATIO = 0.68;
@@ -123,7 +125,9 @@ function filler(random: () => number, x: number, floor: number, T: number, opts:
     // lying flat: as wide as it is tall, as high as it is thick
     cx: x + (flat ? H : T) / 2,
     cy: (opts.y ?? floor) - (flat ? T : H) / 2,
-    front: -12 - Math.round(random() * 14),
+    // nearly in line with the reviewed books: a book set far back shows the side of the one beside it
+    // across its spine, and they look as if they go into each other
+    front: -7 - Math.round(random() * 4),
     angle,
     H,
     T,
@@ -196,7 +200,8 @@ export function layoutScene<B extends { slug: string; look: ShelfLook; series: {
       if (p.pose === "lean") return 34 + H * lean + T + 2;
       return T + 1;
     };
-    const inner = CASE.innerRight - CASE.innerLeft - 8;
+    // clear of the side walls at both ends
+    const inner = CASE.innerRight - CASE.innerLeft - 2 * WALL_GAP;
     // Too full: stand books up until they fit, the flat ones first (they take the most room), from
     // the end of the shelf
     let used = placed.reduce((n, p) => n + widthOf(p), 0);
@@ -216,7 +221,7 @@ export function layoutScene<B extends { slug: string; look: ShelfLook; series: {
     const gaps = weights.map((w) => (spare * w) / total);
 
     const items: SceneItem<B>[] = [];
-    let x = CASE.innerLeft + 4;
+    let x = CASE.innerLeft + WALL_GAP;
     // A gap is filled with unlabelled books, edge to edge; what's too narrow for one stays air
     const fill = (width: number) => {
       let left = width;
