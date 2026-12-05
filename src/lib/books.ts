@@ -18,6 +18,8 @@ export interface Book {
   genres: string[];
   subjects?: string[];
   collections: string[];
+  /** The series it belongs to and its place in it, if any */
+  series?: { name: string; position: number | null } | null;
   url: string;
   openingFiles: string[];
   /** The review, without its front matter; null until page-engine has written it */
@@ -96,16 +98,19 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-/** How a book looks on the shelf: colour, height and thickness, stable per book. */
-export function bookLook(slug: string) {
-  const h = hash(slug);
+/**
+ * How a book looks on the shelf: colour, height and thickness, stable per book. The books of a
+ * series share a binding (colour, height, bands); only their thickness differs.
+ */
+export function bookLook(slug: string, series?: Book["series"]) {
+  const h = series ? hash(series.name) : hash(slug);
   const { cloth, ink } = CLOTHS[h % CLOTHS.length];
   return {
     cloth,
     ink,
     // Unsigned shifts: h is a uint32, and >> on one above 2^31 goes negative (books 10 px thick)
     height: 205 + (h % 7) * 9, // px
-    thickness: 38 + ((h >>> 4) % 5) * 7, // px
+    thickness: 38 + ((hash(slug) >>> 4) % 5) * 7, // px
     bands: 1 + ((h >>> 8) % 3),
   };
 }

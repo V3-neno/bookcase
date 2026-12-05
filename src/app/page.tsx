@@ -9,7 +9,8 @@ export default function Home() {
     abstract: b.abstract,
     form: b.form,
     genres: b.genres,
-    look: bookLook(b.slug),
+    series: b.series ?? null,
+    look: bookLook(b.slug, b.series),
   }));
   return (
     <main>

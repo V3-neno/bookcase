@@ -3,14 +3,8 @@
 import { createPortal } from "react-dom";
 import type { BookContent } from "@/lib/chapters";
 import { bookLayout, CoverFace, Reader, type Layout } from "./Reader";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
-
-/** How the book is held: turned a little, so its thickness shows */
-const IN_HAND = "translate(-50%, -50%) rotateY(-14deg) rotateX(3deg)";
-/** How far in front of its slot the book stops, square, before it slides in */
-const PULL_OUT = 90;
-/** Square to the reader, front cover in the screen plane: where the open book takes over */
-const FRONTAL = "translate(-50%, -50%) translateZ(calc(var(--d) * -0.5))";
+import { BAY_H, BAYS, CASE, DEPTH, EYE, EYE_DIST, layoutScene, SCENE_W, type SceneBook, type SceneFiller } from "./scene";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -27,6 +21,21 @@ function usePrefersReducedMotion(): boolean {
   );
 }
 
+/** The window's size, kept current; null on the server */
+function useViewport(): string | null {
+  return useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("resize", onChange);
+      return () => window.removeEventListener("resize", onChange);
+    },
+    () => `${window.innerWidth}x${window.innerHeight}`,
+    () => null,
+  );
+}
+
+/** The book's size before the window is known (the largest the book in hand gets) */
+const DEFAULT_LAYOUT: Layout = { w: 660 * 0.68, h: 660, spread: true };
+
 export interface ShelfBook {
   slug: string;
   title: string;
@@ -34,213 +43,78 @@ export interface ShelfBook {
   abstract: string | null;
   form: string;
   genres: string[];
+  series: { name: string; position: number | null } | null;
   look: { cloth: string; ink: string; height: number; thickness: number; bands: number };
 }
 
-const SHELVES = 3;
-/** Spines narrower than this have no room for the author's name */
-const AUTHOR_MIN_THICKNESS = 45;
-/** Unlabelled books per strip; the ones that don't fit wrap out of view */
-const STRIP_BOOKS = 34;
+/** Spines narrower than this (scene px) have no room for the author's name */
+const AUTHOR_MIN_THICKNESS = 38;
 
-/** Cloths for the unlabelled books: the same family as the reviewed ones, a little quieter */
-const FILLER_CLOTHS = [
-  "#4f2422", "#2b4335", "#26344d", "#5c4a2a", "#3f2e47", "#353c3f", "#5a3a26", "#2a4846",
-  "#463f33", "#5b2f2a", "#33402d", "#6a5a43", "#2f2f38", "#4a3324",
-];
-const JACKETS = ["#cdbf9f", "#b9a682", "#d6cbb1", "#a89878"];
-
-/** A small seeded random generator (mulberry32): the same shelf for the same books, on server and client */
-function rng(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function seedOf(text: string) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-
-type Pose = "upright" | "lean" | "flat";
-/** The angle a pose puts the book at, around the screen axis */
-const LEAN_DEG = 7;
-const POSE_ANGLE: Record<Pose, number> = { upright: 0, lean: -LEAN_DEG, flat: 90 };
-
-/**
- * The gap at the foot of a book leaning left by `deg` (turned about its bottom-left corner) so it
- * touches its neighbour: at the neighbour's top if the neighbour is shorter, at its own top if not.
- */
-const leanGap = (height: number, neighbour: number, deg: number) => Math.min(height, neighbour) * Math.sin((deg * Math.PI) / 180);
-
-interface Placed {
-  book: ShelfBook;
-  pose: Pose;
-  /** How much of the shelf the unlabelled books after it take (flex weight) */
-  after: number;
-  /** For a book lying flat: the unlabelled books under it */
-  under: { cloth: string; width: number; height: number }[];
-  /** For a leaning book: the upright book it rests against */
-  support: { cloth: string; height: number; thickness: number } | null;
-}
-
-/** Shuffles the books over the shelves and gives each a pose and some room. Stable for the same books. */
-function arrange(books: ShelfBook[]): { lead: number; placed: Placed[] }[] {
-  const random = rng(seedOf(books.map((b) => b.slug).join("|")));
-  const order = [...books];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  const per = Math.ceil(order.length / SHELVES) || 1;
-  return Array.from({ length: SHELVES }, (_, s) => ({
-    lead: 0.15 + random() * 1.2,
-    placed: order.slice(s * per, (s + 1) * per).map((book) => {
-      const r = random();
-      const pose: Pose = r < 0.17 ? "flat" : r < 0.36 ? "lean" : "upright";
-      return {
-        book,
-        pose,
-        after: 0.4 + random() * 1.4,
-        under:
-          pose === "flat"
-            ? Array.from({ length: 1 + Math.floor(random() * 2) }, () => ({
-                cloth: FILLER_CLOTHS[Math.floor(random() * FILLER_CLOTHS.length)],
-                width: book.look.height + 6 + Math.floor(random() * 22),
-                height: 26 + Math.floor(random() * 16),
-              }))
-            : [],
-        support:
-          pose === "lean"
-            ? {
-                cloth: FILLER_CLOTHS[Math.floor(random() * FILLER_CLOTHS.length)],
-                height: Math.round(book.look.height * (0.82 + random() * 0.2)),
-                thickness: 30 + Math.floor(random() * 4) * 6,
-              }
-            : null,
-      };
-    }),
-  }));
-}
-
-type Item =
-  | { kind: "filler"; cloth: string; jacket: string | null; height: number; thickness: number; bands: number; label: number; lean: number | null }
-  | { kind: "bookend" }
-  | { kind: "stack"; books: { cloth: string; width: number; height: number }[] };
-
-/** The unlabelled books (and now and then a bookend or a flat stack) in one strip, stable per strip. */
-function strip(seed: number): Item[] {
-  const random = rng(seed);
-  const items: Item[] = [];
-  const decorAt = random() < 0.4 ? 1 + Math.floor(random() * 6) : -1;
-  for (let i = 0; i < STRIP_BOOKS; i++) {
-    const prev = items[items.length - 1];
-    // Only narrow decor inside a strip: something wide that doesn't fit would wrap out of view and
-    // take the rest of the strip with it, leaving an empty stretch of shelf. Flat stacks are placed
-    // under the reviewed books that lie flat, where their size is known.
-    if (i === decorAt) items.push({ kind: "bookend" });
-    const height = 178 + Math.floor(random() * 10) * 8;
-    // Leans (left) only against an upright book right before it, never into empty space
-    const leans = prev?.kind === "filler" && prev.lean === null && random() < 0.06;
-    items.push({
-      kind: "filler",
-      cloth: FILLER_CLOTHS[Math.floor(random() * FILLER_CLOTHS.length)],
-      jacket: random() < 0.12 ? JACKETS[Math.floor(random() * JACKETS.length)] : null,
-      height,
-      // 20–44 px: thin enough that what's left at a strip's end is small and the books can take it up
-      thickness: 20 + Math.floor(random() * 7) * 4,
-      bands: Math.floor(random() * 4),
-      label: Math.floor(random() * 3),
-      lean: leans && prev?.kind === "filler" ? leanGap(height, prev.height, 5) : null,
-    });
-  }
-  return items;
-}
-
-function Strip({ seed, lead = false }: { seed: number; lead?: boolean }) {
-  const items = useMemo(() => strip(seed), [seed]);
-  return (
-    <span className={`strip${lead ? " strip-lead" : ""}`} aria-hidden>
-      {/* The first item of a line never wraps, even when it doesn't fit, and would be cut to a
-          sliver; with this zero-width start, a book that doesn't fit wraps out of view instead */}
-      <span className="strip-start" />
-      {items.map((it, i) =>
-        it.kind === "bookend" ? (
-          <span key={i} className="bookend" />
-        ) : it.kind === "stack" ? (
-          <span key={i} className="stack">
-            {it.books.map((b, k) => (
-              <span key={k} className="stack-book" style={{ "--cloth": b.cloth, width: `${b.width}px`, height: `${b.height}px` } as CSSProperties} />
-            ))}
-          </span>
-        ) : (
-          <span
-            key={i}
-            className={`filler${it.lean !== null ? " leaning" : ""}${it.jacket ? " jacketed" : ""}`}
-            style={
-              {
-                "--cloth": it.jacket ?? it.cloth,
-                "--band": it.cloth,
-                "--h": `${it.height}px`,
-                "--t": `${it.thickness}px`,
-                marginLeft: it.lean !== null ? `${it.lean}px` : undefined,
-              } as CSSProperties
-            }
-          >
-            {Array.from({ length: it.bands }, (_, b) => (
-              <span key={b} className="rib" />
-            ))}
-            {it.label > 0 && <span className={`faux-label faux-${it.label}`} />}
-          </span>
-        ),
-      )}
-    </span>
-  );
+/** Where the scene is on screen: its top-left corner and its scale (screen px per scene px) */
+interface SceneMap {
+  x: number;
+  y: number;
+  k: number;
 }
 
 interface Flight {
   book: ShelfBook;
-  pose: Pose;
-  /** Where the spine was on screen when it was taken out */
-  from: DOMRect;
+  placed: SceneBook<ShelfBook>;
+  map: SceneMap;
   /**
-   * start: on the shelf · out: in hand · square: turning square to open · open: being read ·
-   * unsquare: just closed, square · back: flying to just in front of its slot, already square to
-   * the eye · home: sliding straight in
+   * pull: sliding out of the shelf (the shelf book itself) · start: the same, handed to the book in
+   * hand · out: in hand · square: turning square to open · open: being read · unsquare: just
+   * closed · back: flying back to just in front of its slot · home: handed back to the shelf book ·
+   * in: sliding into the shelf
    */
-  phase: "start" | "out" | "square" | "open" | "unsquare" | "back" | "home";
+  phase: "pull" | "start" | "out" | "square" | "open" | "unsquare" | "back" | "home" | "in";
   /** The open book was asked to close */
   closing?: boolean;
 }
 
+/** How far a book comes out of the shelf before it's taken: its back clear of the case */
+const pullOf = (b: SceneBook<unknown>) => b.D - b.front + 12;
+
 /**
- * A full bookcase. The first click on a book takes it off the shelf: it flies to the middle of
- * the screen and turns to show its cover (kind of book, genres, title, author, summary). A click
- * on the cover opens it, and the page is read inside the book, turning pages. Every spine is a
- * real link to the book's page, so without JavaScript (and for crawlers) it goes there directly.
+ * The transform that puts a book's box (a cover-sized element, w × h, turned spine-out) at a place
+ * in the scene, or on screen through a SceneMap. Used for the shelf book and the book in hand, so
+ * both are the same box seen from the same eye.
+ */
+function placeBox(b: SceneBook<unknown>, layout: Layout, z: string, map: SceneMap = { x: 0, y: 0, k: 1 }) {
+  const s = (b.H / layout.h) * map.k;
+  return `translate3d(${map.x + b.cx * map.k}px, ${map.y + b.cy * map.k}px, ${z}) rotateZ(${b.angle}deg) scale3d(${s}, ${s}, ${s}) rotateY(90deg) translate3d(${-layout.w / 2}px, ${-layout.h / 2}px, 0)`;
+}
+
+/**
+ * A full bookcase. The first click on a book takes it off the shelf: it slides out, flies to the
+ * middle of the screen and turns to show its cover (kind of book, genres, title, author, summary).
+ * A click on the cover opens it, and the page is read inside the book, turning pages. Every spine
+ * is a real link to the book's page, so without JavaScript (and for crawlers) it goes there directly.
  */
 export function Bookcase({ books }: { books: ShelfBook[] }) {
   const [flight, setFlight] = useState<Flight | null>(null);
-  const [layout, setLayout] = useState<Layout | null>(null);
   const [contents, setContents] = useState<Record<string, BookContent>>({});
-  const spineRefs = useRef(new Map<string, HTMLAnchorElement>());
+  const bookRefs = useRef(new Map<string, HTMLAnchorElement>());
+  const sceneRef = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLButtonElement>(null);
   const reduced = usePrefersReducedMotion();
-  const shelves = useMemo(() => arrange(books), [books]);
+  const viewport = useViewport();
+  // The books' size in hand, also the size every shelf book is drawn at (then scaled down), so the
+  // shelf book and the book in hand are the same drawing
+  const layout = useMemo(() => (viewport ? bookLayout() : DEFAULT_LAYOUT), [viewport]);
+  const shelves = useMemo(() => layoutScene(books), [books]);
 
-  const takeOut = (placed: Placed) => (e: MouseEvent<HTMLAnchorElement>) => {
+  const measure = (): SceneMap => {
+    const r = sceneRef.current?.getBoundingClientRect();
+    return r ? { x: r.left, y: r.top, k: r.width / SCENE_W } : { x: 0, y: 0, k: 1 };
+  };
+
+  const takeOut = (placed: SceneBook<ShelfBook>) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab etc.: just follow the link
     e.preventDefault();
     if (flight) return;
-    const { book, pose } = placed;
-    setLayout(bookLayout());
-    setFlight({ book, pose, from: e.currentTarget.getBoundingClientRect(), phase: "start" });
+    const { book } = placed;
+    setFlight({ book, placed, map: measure(), phase: reduced ? "out" : "pull" });
     // Fetch the text now, so it's there by the time the cover opens
     if (!contents[book.slug]) {
       fetch(`/books/${book.slug}/content`)
@@ -250,12 +124,13 @@ export function Bookcase({ books }: { books: ShelfBook[] }) {
     }
   };
 
-  // Phases that start from a pose the book is already in (start: on the shelf, unsquare: square)
-  // move on once that pose has been painted. A short timer rather than animation frames, which a
-  // browser may hold back.
+  // Phases that start from a pose the book is already in move on once that pose has been painted.
+  // A short timer rather than animation frames, which a browser may hold back.
   useEffect(() => {
-    if (flight?.phase !== "start" && flight?.phase !== "unsquare") return;
-    const timer = setTimeout(() => setFlight((f) => (f?.phase === "start" || f?.phase === "unsquare" ? { ...f, phase: "out" } : f)), 40);
+    const next = { start: "out", unsquare: "out", home: "in" } as const;
+    const phase = flight?.phase;
+    if (phase !== "start" && phase !== "unsquare" && phase !== "home") return;
+    const timer = setTimeout(() => setFlight((f) => (f?.phase === phase ? { ...f, phase: next[phase] } : f)), 40);
     return () => clearTimeout(timer);
   }, [flight?.phase]);
 
@@ -265,14 +140,15 @@ export function Bookcase({ books }: { books: ShelfBook[] }) {
 
   const putBack = useCallback(() => {
     setFlight((f) => {
-      if (!f || f.phase === "back") return f;
+      if (!f || f.phase === "back" || f.phase === "home" || f.phase === "in" || f.phase === "pull") return f;
       // An open book is closed first; the next request puts it back
       if (f.phase === "open") return { ...f, closing: true };
-      // The spine may have moved since: fly back to where it is now
-      const spine = spineRefs.current.get(f.book.slug);
-      return { ...f, from: spine?.getBoundingClientRect() ?? f.from, phase: "back" };
+      if (reduced) return null;
+      // The page may have moved since: fly back to where the scene is now
+      const r = sceneRef.current?.getBoundingClientRect();
+      return { ...f, map: r ? { x: r.left, y: r.top, k: r.width / SCENE_W } : f.map, phase: "back" };
     });
-  }, []);
+  }, [reduced]);
 
   const closed = useCallback(() => setFlight((f) => (f ? { ...f, phase: "unsquare", closing: false } : f)), []);
 
@@ -293,99 +169,62 @@ export function Bookcase({ books }: { books: ShelfBook[] }) {
     };
   }, [flight]);
 
-  // The book in hand reached a pose: back on the shelf, or square and ready to open
-  const arrived = () => {
-    if (flight?.phase === "square") return setFlight({ ...flight, phase: "open" });
-    if (flight?.phase === "back") return setFlight({ ...flight, phase: "home" });
-    if (flight?.phase !== "home") return;
-    const slug = flight.book.slug;
-    setFlight(null);
-    spineRefs.current.get(slug)?.focus({ preventScroll: true });
+  // The shelf book reached a pose: out of the shelf (hand it over), or back in (done)
+  const shelfArrived = (slug: string) => {
+    if (flight?.book.slug !== slug) return;
+    if (flight.phase === "pull") setFlight({ ...flight, phase: "start" });
+    else if (flight.phase === "in") {
+      setFlight(null);
+      bookRefs.current.get(slug)?.focus({ preventScroll: true });
+    }
   };
+
+  // The book in hand reached a pose: square and ready to open, or in front of its slot again
+  const arrived = () => {
+    if (flight?.phase === "square") setFlight({ ...flight, phase: "open" });
+    else if (flight?.phase === "back") setFlight({ ...flight, phase: "home" });
+  };
+
+  const inHand = flight && !["pull", "home", "in"].includes(flight.phase);
 
   return (
     <div className={`room${flight ? " has-flight" : ""}`}>
-      <div className="case">
-        <div className="case-crown" aria-hidden />
-        <div className="case-body">
-          <div className="case-back" aria-hidden />
-          <div className="case-wall case-wall-left" aria-hidden />
-          <div className="case-wall case-wall-right" aria-hidden />
-          <div className="case-post case-post-left" aria-hidden />
-          <div className="case-post case-post-right" aria-hidden />
-          {shelves.map((shelf, s) => (
-            <div className="shelf" key={s}>
-              <ul className="shelf-row" aria-label={`Shelf ${s + 1}`}>
-                <li className="strip-cell" style={{ flexGrow: shelf.lead }}>
-                  <Strip seed={s * 1000 + 1} lead />
-                </li>
-                {shelf.placed.map((placed, i) => (
-                  <li key={placed.book.slug} className="book-cell" style={{ flexGrow: placed.after }}>
-                    <span className={`pose pose-${placed.pose}`}>
-                      {placed.support && (
-                        <span
-                          className="filler support"
-                          aria-hidden
-                          style={
-                            {
-                              "--cloth": placed.support.cloth,
-                              "--h": `${placed.support.height}px`,
-                              "--t": `${placed.support.thickness}px`,
-                            } as CSSProperties
-                          }
-                        >
-                          <span className="rib" />
-                          <span className="faux-label faux-1" />
-                        </span>
-                      )}
-                      {placed.pose === "flat" && (
-                        <span className="under" aria-hidden>
-                          {placed.under.map((u, k) => (
-                            <span
-                              key={k}
-                              className="stack-book"
-                              style={{ "--cloth": u.cloth, width: `${u.width}px`, height: `${u.height}px` } as CSSProperties}
-                            />
-                          ))}
-                        </span>
-                      )}
-                      {(() => {
-                        const spine = (
-                          <Spine
-                            book={placed.book}
-                            out={flight?.book.slug === placed.book.slug}
-                            leanGap={placed.support ? leanGap(placed.book.look.height, placed.support.height, LEAN_DEG) : 0}
-                            onClick={takeOut(placed)}
-                            ref={(el) => {
-                              if (el) spineRefs.current.set(placed.book.slug, el);
-                              else spineRefs.current.delete(placed.book.slug);
-                            }}
-                          />
-                        );
-                        if (placed.pose !== "flat") return spine;
-                        // Lying flat: a slot as wide as the book is tall, the book turned inside it
-                        const size = { "--h": `${placed.book.look.height}px`, "--t": `${placed.book.look.thickness}px` } as CSSProperties;
-                        return (
-                          <span className="flat-slot" style={size}>
-                            <span className="flat-turn">{spine}</span>
-                          </span>
-                        );
-                      })()}
-                    </span>
-                    <Strip seed={s * 1000 + i + 2} />
-                  </li>
-                ))}
-              </ul>
-              <div className="shelf-board" aria-hidden />
+      <div className="case-fit">
+        <div className="case">
+          <div className="scene" ref={sceneRef}>
+            <div className="world">
+              {BAYS.map((top, s) => (
+                <Bay key={s} top={top} />
+              ))}
+              {shelves.map((items, s) =>
+                items.map((item, i) =>
+                  item.kind === "filler" ? (
+                    <FillerBox key={`${s}-${i}`} f={item} bottomShelf={s === BAYS.length - 1} />
+                  ) : (
+                    <ShelfBookBox
+                      key={item.book.slug}
+                      placed={item}
+                      layout={layout}
+                      out={flight?.book.slug === item.book.slug ? flight.phase : null}
+                      onClick={takeOut(item)}
+                      onArrived={() => shelfArrived(item.book.slug)}
+                      ref={(el) => {
+                        if (el) bookRefs.current.set(item.book.slug, el);
+                        else bookRefs.current.delete(item.book.slug);
+                      }}
+                    />
+                  ),
+                ),
+              )}
+              <CaseFront />
             </div>
-          ))}
+          </div>
         </div>
-        <div className="case-plinth" aria-hidden />
       </div>
 
       {/* Rendered on <body>: inside .room "position: fixed" would be relative to the bookcase */}
       {flight &&
-        layout &&
+        inHand &&
         createPortal(
           <div
             className={`stage stage-${flight.phase}`}
@@ -425,63 +264,156 @@ export function Bookcase({ books }: { books: ShelfBook[] }) {
   );
 }
 
-/** What's printed on a spine: the same on the shelf and in hand, so the hand-over can't be seen. */
-function SpineFace({ book }: { book: ShelfBook }) {
-  const { thickness, bands } = book.look;
+/** One shelf's opening: the back panel, the side walls, the board above and the board below, in depth. */
+function Bay({ top }: { top: number }) {
+  const w = CASE.innerRight - CASE.innerLeft;
   return (
     <>
-      <span className="rib rib-top" aria-hidden />
-      {bands > 1 && <span className="rib" aria-hidden />}
-      <span className="spine-label">
-        <span className="book-spine-title">{book.title}</span>
-      </span>
-      {bands > 2 && <span className="rib" aria-hidden />}
-      {thickness >= AUTHOR_MIN_THICKNESS && <span className="book-spine-author">{book.author.split(" ").at(-1)}</span>}
-      <span className="rib rib-bottom" aria-hidden />
+      <div className="bay-back" style={{ left: CASE.innerLeft, top, width: w, height: BAY_H, transform: `translateZ(${-DEPTH}px)` }} />
+      <div className="bay-wall bay-wall-left" style={{ left: CASE.innerLeft, top, width: DEPTH, height: BAY_H }} />
+      <div className="bay-wall bay-wall-right" style={{ left: CASE.innerRight - DEPTH, top, width: DEPTH, height: BAY_H }} />
+      <div className="bay-ceiling" style={{ left: CASE.innerLeft, top, width: w, height: DEPTH }} />
+      <div className="bay-floor" style={{ left: CASE.innerLeft, top: top + BAY_H - DEPTH, width: w, height: DEPTH }} />
     </>
   );
 }
 
-function Spine({
-  book,
+/** The front of the case: crown, base, sides, and the front edges of the shelves */
+function CaseFront() {
+  return (
+    <>
+      <div className="case-edge case-edge-1" style={{ top: BAYS[0] + BAY_H }} />
+      <div className="case-edge case-edge-2" style={{ top: BAYS[1] + BAY_H }} />
+      <div className="case-stile case-stile-left" />
+      <div className="case-stile case-stile-right" />
+      <div className="case-top" />
+      <div className="case-base" />
+    </>
+  );
+}
+
+/** An unlabelled book: a box with a spine, two covers and a top (the pages, in their boards). */
+function FillerBox({ f, bottomShelf }: { f: SceneFiller; bottomShelf: boolean }) {
+  const style = {
+    "--cloth": f.cloth,
+    "--lb": f.label ?? undefined,
+    "--t": `${f.T}px`,
+    "--h": `${f.H}px`,
+    "--d": `${f.D}px`,
+    transform: `translate3d(${f.cx}px, ${f.cy}px, ${f.front - f.D / 2}px) rotateZ(${f.angle}deg) translate3d(${-f.T / 2}px, ${-f.H / 2}px, 0)`,
+  } as CSSProperties;
+  return (
+    <div className="filler-box" style={style} aria-hidden>
+      <span className={`filler-spine ${f.leather ? "leather" : "cloth"} finish-${f.finish}${f.label ? " labelled" : ""}`} />
+      <span className="filler-side filler-side-left" />
+      <span className="filler-side filler-side-right" />
+      {/* the top shows only from above: on the bottom shelf, or on a book lying flat */}
+      {(bottomShelf || f.angle !== 0) && <span className="filler-top" />}
+    </div>
+  );
+}
+
+/** What's printed on a spine: the same on the shelf and in hand. Drawn at the shelf book's size. */
+function SpineFace({ book, thickness }: { book: ShelfBook; thickness: number }) {
+  return (
+    <>
+      {/* long titles a size smaller, so they fit the spine in two lines at most */}
+      <span className="spine-title" style={{ fontSize: book.title.length > 30 ? 12 : book.title.length > 18 ? 13.5 : 15 }}>
+        {book.title}
+      </span>
+      {thickness >= AUTHOR_MIN_THICKNESS && <span className="spine-author">{book.author.split(" and ")[0].split(" ").at(-1)}</span>}
+    </>
+  );
+}
+
+/**
+ * A reviewed book as a box: front and back cover, spine, the pages' edge and top. The element is
+ * cover-sized (w × h of the book in hand); the shelf and the hand scale and turn it.
+ */
+function BookFaces({ book, placed, layout, cover }: { book: ShelfBook; placed: SceneBook<unknown>; layout: Layout; cover: ReactNode }) {
+  return (
+    <>
+      {cover}
+      <span className="fb-spine" aria-hidden>
+        <span
+          className={`fb-spine-inner ${seedLeather(book.slug) ? "leather" : "cloth"}`}
+          style={{ "--h": `${placed.H}px`, "--t": `${placed.T}px`, "--spine-fit": `${layout.h / placed.H}` } as CSSProperties}
+        >
+          <SpineFace book={book} thickness={placed.T} />
+        </span>
+      </span>
+      <span className="fb-pages" aria-hidden />
+      <span className="fb-top" aria-hidden />
+      <span className="fb-back" aria-hidden />
+    </>
+  );
+}
+
+const seedLeather = (slug: string) => {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return h % 3 === 0;
+};
+
+const boxVars = (book: ShelfBook, placed: SceneBook<unknown>, layout: Layout) =>
+  ({
+    "--cloth": book.look.cloth,
+    "--ink": book.look.ink,
+    "--w": `${layout.w}px`,
+    "--h": `${layout.h}px`,
+    "--d": `${(placed.T / placed.H) * layout.h}px`,
+  }) as CSSProperties;
+
+function ShelfBookBox({
+  placed,
+  layout,
   out,
-  leanGap = 0,
   onClick,
+  onArrived,
   ref,
 }: {
-  book: ShelfBook;
-  out: boolean;
-  /** For a leaning book: the gap at its foot that makes it touch the book it rests on */
-  leanGap?: number;
+  placed: SceneBook<ShelfBook>;
+  layout: Layout;
+  /** This book's flight phase, if it's the one taken out */
+  out: Flight["phase"] | null;
   onClick: (e: MouseEvent<HTMLAnchorElement>) => void;
+  onArrived: () => void;
   ref: (el: HTMLAnchorElement | null) => void;
 }) {
-  const { cloth, ink, height, thickness } = book.look;
+  const { book } = placed;
+  // Out of its row from the moment it's taken until it slides back in; hidden meanwhile, it waits
+  // there for the book in hand to come back to it
+  const pulled = out !== null && out !== "in";
+  const hidden = out !== null && out !== "pull" && out !== "home" && out !== "in";
+  // On the shelf the box is drawn at its shelf size: 62 books drawn at the size of the book in
+  // hand (then scaled down) were too much to paint. The one taken out is drawn like the book in
+  // hand from the moment it leaves its row, so the two are the same picture at the hand-over. Its
+  // place and size on screen don't change with it; only the cover's print, on a side that's
+  // between its neighbours then, comes and goes.
+  const taken = out !== null;
+  const drawn: Layout = taken ? layout : { w: placed.D, h: placed.H, spread: false };
   const style = {
-    "--cloth": cloth,
-    "--ink": ink,
-    "--h": `${height}px`,
-    "--t": `${thickness}px`,
-    marginLeft: leanGap ? `${leanGap}px` : undefined,
+    ...boxVars(book, placed, drawn),
+    "--out": pulled ? `${pullOf(placed)}px` : undefined,
+    transform: placeBox(placed, drawn, `calc(${placed.front - placed.D / 2}px + var(--out))`),
   } as CSSProperties;
   return (
     <a
       ref={ref}
       href={`/books/${book.slug}`}
-      className={`book${out ? " is-out" : ""}${leanGap ? " leaning" : ""}`}
+      className={`shelf-book pose-${placed.pose}${hidden ? " is-out" : ""}`}
       style={style}
       onClick={onClick}
+      onTransitionEnd={(e) => e.target === e.currentTarget && e.propertyName === "--out" && onArrived()}
       aria-label={`${book.title} by ${book.author}: take it off the shelf`}
       aria-haspopup="dialog"
     >
-      <span className="book-spine">
-        <SpineFace book={book} />
-      </span>
+      <BookFaces book={book} placed={placed} layout={drawn} cover={<span className="fb-front" aria-hidden>{taken && <CoverFace book={book} action="Open the book →" />}</span>} />
     </a>
   );
 }
 
-/** The book in hand: on its way off the shelf, cover up, squaring up to open, or on its way back. */
+/** The book in hand: taken from the shelf, cover up, squaring up to open, or on its way back. */
 function FlyingBook({
   flight,
   layout,
@@ -497,80 +429,51 @@ function FlyingBook({
   onOpen: () => void;
   onArrived: () => void;
 }) {
-  const { book, from, phase, pose } = flight;
+  const { book, placed, map, phase } = flight;
   const { w, h } = layout;
-  // The spine's real on-screen height and thickness (zoom and perspective included), from its
-  // bounding box: a box turned by a is (H·cos a + T·sin a) tall and (H·sin a + T·cos a) wide.
-  const angle = POSE_ANGLE[pose];
-  const rad = (angle * Math.PI) / 180;
-  const c = Math.abs(Math.cos(rad));
-  const s = Math.abs(Math.sin(rad));
-  const spineLength = pose === "flat" ? from.width : (from.height * c - from.width * s) / (c * c - s * s);
-  const spineWidth = pose === "flat" ? from.height : (from.width * c - from.height * s) / (c * c - s * s);
-  const scale = spineLength / h;
-  const depth = spineWidth / scale;
-
-  // On the shelf: the spine faces the reader, at the spine's place, size and angle
-  const dx = from.left + from.width / 2 - window.innerWidth / 2;
-  const dy = from.top + from.height / 2 - window.innerHeight / 2;
-  // Turned spine-out, the spine face sits half a cover-width in front of the screen, and
-  // perspective would draw it larger than the shelf spine: a visible pop when the book lands.
-  // scale3d, not scale(): scale() leaves z alone, and after the turn the book's width runs along z.
-  // Pushed back by exactly half the scaled width, the spine lies in the screen plane, at the
-  // shelf spine's real size and place (measured: within a pixel).
-  //
-  // The return comes in two steps: square to the screen, it stops `pull` px in front of its slot,
-  // then slides straight in while its sides fade into the shelf's shadow (CSS, .stage-home). Seen
-  // off-centre, perspective shows a book's side even when it's exactly square; squaring it to the
-  // eye instead would stretch its spine by up to 9% and make it jump in size as it lands.
-  const atSlot = (pull: number) =>
-    `translate(-50%, -50%) translate(${dx}px, ${dy}px) translateZ(${pull - (scale * w) / 2}px) scale3d(${scale}, ${scale}, ${scale}) rotateZ(${angle}deg) rotateY(90deg)`;
-  const onShelf = atSlot(0);
+  const d = (placed.T / placed.H) * h;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const centre = `translate3d(${cx}px, ${cy}px, 0)`;
+  const local = `translate3d(${-w / 2}px, ${-h / 2}px, 0)`;
+  // Out of the shelf: where the shelf book was handed over, seen from the same eye (the scene's
+  // perspective and its origin, mapped to the screen), so the two are the same picture
+  const atShelf = placeBox(placed, layout, `${(placed.front - placed.D / 2 + pullOf(placed)) * map.k}px`, map);
   const transform = reduced
-    ? "translate(-50%, -50%)"
+    ? `${centre} ${local}`
     : phase === "out"
-      ? IN_HAND
+      ? `${centre} rotateY(-14deg) rotateX(3deg) ${local}`
       : phase === "square" || phase === "unsquare"
-        ? FRONTAL
-        : phase === "back"
-          ? atSlot(PULL_OUT)
-          : onShelf;
+        ? // square to the reader, the front cover in the screen plane: where the open book takes over
+          `${centre} translateZ(${-d / 2}px) ${local}`
+        : atShelf;
 
-  // In reduced motion there's no flight to end, so "back" and "home" end at once
+  // In reduced motion there's no flight to end
   useEffect(() => {
-    if (reduced && (phase === "back" || phase === "home")) onArrived();
+    if (reduced && phase === "back") onArrived();
   }, [reduced, phase, onArrived]);
 
-  const { cloth, ink } = book.look;
   return (
     <div
-      className="flybook"
-      style={
-        {
-          "--cloth": cloth,
-          "--ink": ink,
-          "--w": `${w}px`,
-          "--h": `${h}px`,
-          "--d": `${depth}px`,
-          // the spine face is drawn at shelf size, then scaled with the book
-          "--spine-scale": `${scale}`,
-          transform,
-          opacity: reduced && phase !== "out" ? 0 : 1,
-        } as CSSProperties
-      }
-      onTransitionEnd={(e) => e.propertyName === "transform" && e.target === e.currentTarget && onArrived()}
+      className="fb-scene"
+      style={{ perspective: `${EYE_DIST * map.k}px`, perspectiveOrigin: `${map.x + EYE.x * map.k}px ${map.y + EYE.y * map.k}px` }}
     >
-      <button ref={coverRef} className="fb-front" onClick={onOpen} aria-label={`Open ${book.title}`}>
-        <CoverFace book={book} action="Open the book →" />
-      </button>
-      <span className="fb-spine" aria-hidden>
-        <span className="fb-spine-inner" style={{ "--h": `${book.look.height}px`, "--t": `${book.look.thickness}px` } as CSSProperties}>
-          <SpineFace book={book} />
-        </span>
-      </span>
-      <span className="fb-pages" aria-hidden />
-      <span className="fb-top" aria-hidden />
-      <span className="fb-back" aria-hidden />
+      <div
+        className="flybook"
+        style={{ ...boxVars(book, placed, layout), transform, "--shade": phase === "start" || phase === "back" ? undefined : 0 } as CSSProperties}
+        onTransitionEnd={(e) => e.target === e.currentTarget && e.propertyName === "transform" && onArrived()}
+      >
+        <BookFaces
+          book={book}
+          placed={placed}
+          layout={layout}
+          cover={
+            <button ref={coverRef} className="fb-front" onClick={onOpen} aria-label={`Open ${book.title}`}>
+              <CoverFace book={book} action="Open the book →" />
+            </button>
+          }
+        />
+      </div>
     </div>
   );
 }

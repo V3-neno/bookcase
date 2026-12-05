@@ -24,7 +24,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
   const { slug } = await params;
   const book = getBook(slug);
   if (!book?.review) notFound();
-  const look = bookLook(book.slug);
+  const look = bookLook(book.slug, book.series);
   const coverStyle = { "--cloth": look.cloth, "--ink": look.ink } as CSSProperties;
 
   return (

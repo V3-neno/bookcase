@@ -19,6 +19,8 @@
   --ink-soft: #5d5046;
   --serif: var(--font-garamond), "EB Garamond", Georgia, serif;
   --sans: var(--font-inter), system-ui, sans-serif;
+  --display: var(--font-cormorant), "Cormorant Garamond";
+  --caps: var(--font-cinzel), Cinzel;
 }
 
 html {
@@ -54,453 +56,392 @@ a {
 
 /* ── The room and the case ── */
 
+/* Textures from the Bookshelf design: wood grain (across and down), cloth, leather, the wall */
+:root {
+  --wood: #6b4529;
+  --wood-across: url("/textures/wood-across.png");
+  --wood-down: url("/textures/wood-down.png");
+  --cloth-tex: url("/textures/cloth.png");
+  --leather-tex: url("/textures/leather.png");
+  --gilt: #cfae68;
+  --gilt-text: #efd9a4;
+}
+/* how far a shelf book is out of its row (taken out, or under the pointer), and how much shade
+   is on its covers: both animate, so they're registered */
+@property --out {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --shade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.42;
+}
+
 .room {
-  /* the whole case is scaled to the window's height so all three shelves are in view; the width
-     is divided by the same factor, so it still spans the screen */
-  --z: 1;
-  zoom: var(--z);
-  width: min(calc(97vw / var(--z)), 1900px);
-  margin: 0 auto;
-  padding: calc(2.5vh / var(--z)) 0;
-  perspective: 2200px;
-  perspective-origin: 50% 40%;
+  /* the case is drawn at 1400 × 848 and scaled to fit the window */
+  --k: min(tan(atan2(100vw - 4vw, 1400px)), tan(atan2(100svh - 5svh, 848px)));
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  overflow-x: auto;
+  background-color: #191512;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 50% 6%, rgba(255, 206, 150, 0.2), rgba(255, 206, 150, 0.06) 55%, rgba(255, 206, 150, 0) 100%),
+    radial-gradient(ellipse 85% 85% at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 100%),
+    url("/textures/wall.png");
+  background-size: 100% 100%, 100% 100%, 384px 384px;
 }
-@media (min-width: 721px) {
-  @media (max-height: 1060px) { .room { --z: 0.92; } }
-  @media (max-height: 960px) { .room { --z: 0.84; } }
-  @media (max-height: 860px) { .room { --z: 0.75; } }
-  @media (max-height: 760px) { .room { --z: 0.66; } }
-  @media (max-height: 660px) { .room { --z: 0.57; } }
+.case-fit {
+  position: relative;
+  width: calc(1400px * var(--k));
+  height: calc(848px * var(--k));
 }
-
-/* The case is built in 3D: a back panel at the back, inner side walls running forward, posts and
-   shelf boards at the front, the books standing just behind the boards' front edge. */
 .case {
-  --depth: 120px;
-  --post: 40px;
-  position: relative;
-  transform-style: preserve-3d;
-}
-.case-crown,
-.case-plinth {
-  position: relative;
-  height: 42px;
-  transform: translateZ(var(--depth));
-  background:
-    linear-gradient(180deg, rgba(255, 225, 180, 0.22) 0 1px, transparent 1px 8px, rgba(0, 0, 0, 0.35) 8px 10px, transparent 10px 17px, rgba(255, 225, 180, 0.12) 17px 18px, transparent 18px),
-    var(--grain),
-    linear-gradient(180deg, #7a4c2e 0, #5e3922 30%, #45291a 75%, #2b190e 100%);
-  background-size: auto, 600px 240px, auto;
-  border-radius: 5px 5px 0 0;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-}
-.case-crown::after {
-  /* the moulding overhangs the case */
-  content: "";
+  pointer-events: none;
   position: absolute;
-  left: -14px;
-  right: -14px;
-  bottom: -10px;
-  height: 12px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #7b4b2d, #3b2414);
-  box-shadow: 0 10px 14px rgba(0, 0, 0, 0.55);
-}
-.case-plinth {
-  height: 54px;
-  border-radius: 0 0 5px 5px;
-  background:
-    linear-gradient(180deg, rgba(255, 225, 180, 0.16) 0 1px, transparent 1px),
-    var(--grain),
-    linear-gradient(180deg, #5d3922 0, #3e2617 45%, #21130a 100%);
-  background-size: auto, 600px 240px, auto;
-  box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.85);
-}
-.case-body {
-  position: relative;
-  padding: 0 var(--post);
-  transform-style: preserve-3d;
-}
-/* back panel: vertical boards, at the back of the case */
-.case-back {
-  position: absolute;
-  inset: 0 var(--post);
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.55)),
-    repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), rgba(0, 0, 0, 0.5) calc(12.5% - 2px) calc(12.5% - 1px), rgba(255, 220, 170, 0.05) calc(12.5% - 1px) 12.5%),
-    var(--grain),
-    #241509;
-  background-size: auto, auto, 600px 240px, auto;
-}
-/* inner side walls, from the back panel forward to the front of the case */
-.case-wall {
-  position: absolute;
+  left: 0;
   top: 0;
-  bottom: 0;
-  width: var(--depth);
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25)),
-    var(--grain),
-    #4a2c1a;
-  background-size: auto, 600px 240px, auto;
+  width: 1400px;
+  height: 848px;
+  transform-origin: 0 0;
+  transform: scale(var(--k));
+  box-shadow: 0 46px 70px -18px rgba(0, 0, 0, 0.8), 0 12px 26px rgba(0, 0, 0, 0.5);
 }
-.case-wall-left {
-  left: var(--post);
+/* the eye: level with the middle of the case, 2400 px in front of it (scene.ts) */
+.scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 2400px;
+  perspective-origin: 700px 424px;
+}
+/* the scene's own planes are at the front of the case, in front of every book: clicks go
+   through them (and the case's walls) to the books */
+.world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+/* a book is taken by its spine only: not by a cover or top seen beside it */
+.world .fb-spine {
+  pointer-events: auto;
+}
+.world > * {
+  position: absolute;
+}
+
+/* the inside of each shelf: back panel, side walls, the board above (underneath) and below (on top) */
+.bay-back {
+  background-color: var(--wood);
+  background-image:
+    linear-gradient(180deg, rgba(6, 3, 1, 0.55) 0, rgba(6, 3, 1, 0) 50%),
+    repeating-linear-gradient(90deg, transparent 0 150.6px, rgba(0, 0, 0, 0.55) 150.6px 152.1px, rgba(255, 232, 196, 0.07) 152.1px 153.1px),
+    linear-gradient(rgba(10, 6, 3, 0.64), rgba(10, 6, 3, 0.64)),
+    var(--wood-down);
+  background-size: 100% 100%, auto, 100% 100%, 512px 1024px;
+}
+.bay-wall {
+  background-color: var(--wood);
+  background-size: 100% 100%, 512px 1024px;
+  backface-visibility: hidden;
+}
+.bay-wall-left {
   transform-origin: left center;
-  transform: rotateY(-90deg);
-}
-.case-wall-right {
-  right: var(--post);
-  transform-origin: right center;
   transform: rotateY(90deg);
-  background:
-    linear-gradient(270deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25)),
-    var(--grain),
-    #4a2c1a;
-  background-size: auto, 600px 240px, auto;
+  background-image: linear-gradient(270deg, rgba(6, 3, 1, 0.36), rgba(6, 3, 1, 0.76)), var(--wood-down);
 }
-/* the front edges of the sides */
-.case-post {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: var(--post);
-  transform: translateZ(var(--depth));
-  background:
-    linear-gradient(90deg, rgba(255, 220, 170, 0.14) 0 1px, transparent 1px calc(100% - 1px), rgba(0, 0, 0, 0.5) calc(100% - 1px)),
-    var(--grain),
-    linear-gradient(90deg, #5e3922, #6b4128 45%, #4f2f1c);
-  background-size: auto, 600px 240px, auto;
+.bay-wall-right {
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+  background-image: linear-gradient(90deg, rgba(6, 3, 1, 0.36), rgba(6, 3, 1, 0.76)), var(--wood-down);
 }
-.case-post-left {
+.bay-ceiling {
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+  backface-visibility: hidden;
+  background-color: var(--wood);
+  background-image: linear-gradient(0deg, rgba(6, 3, 1, 0.6), rgba(6, 3, 1, 0.86)), var(--wood-across);
+  background-size: 100% 100%, 1024px 512px;
+}
+.bay-floor {
+  transform-origin: center bottom;
+  transform: rotateX(90deg);
+  backface-visibility: hidden;
+  background-color: var(--wood);
+  background-image: linear-gradient(180deg, rgba(6, 3, 1, 0.74) 0, rgba(6, 3, 1, 0.3) 100%), var(--wood-across);
+  background-size: 100% 100%, 1024px 512px;
+}
+
+/* the front of the case, in the screen plane */
+.case-top,
+.case-base {
   left: 0;
+  width: 1400px;
+  border-radius: 2px;
+  background-color: var(--wood);
+  background-size: 100% 100%, 1024px 512px;
 }
-.case-post-right {
-  right: 0;
+.case-top {
+  top: 0;
+  height: 30px;
+  background-image:
+    linear-gradient(180deg, rgba(255, 232, 196, 0.42) 0, rgba(255, 232, 196, 0.12) 2px, transparent 6px, rgba(0, 0, 0, 0.05) 10px, rgba(0, 0, 0, 0.55) 11px, rgba(0, 0, 0, 0.5) 12.5px, rgba(255, 232, 196, 0.16) 13px, transparent 17px, rgba(0, 0, 0, 0.34) 100%),
+    var(--wood-across);
+  box-shadow: 0 8px 12px -4px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.case-base {
+  top: 814px;
+  height: 34px;
+  background-image: linear-gradient(180deg, rgba(255, 232, 196, 0.42) 0, rgba(255, 232, 196, 0.1) 2px, transparent 6px, rgba(0, 0, 0, 0.18) 60%, rgba(0, 0, 0, 0.55) 100%), var(--wood-across);
+  background-position: 0 0, -260px -180px;
+}
+.case-stile {
+  top: 30px;
+  width: 26px;
+  height: 784px;
+  background-color: var(--wood);
+  background-size: 100% 100%, 512px 1024px;
+}
+.case-stile-left {
+  left: 8px;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0, rgba(255, 232, 196, 0.18) 1.5px, rgba(255, 232, 196, 0.04) 5px, rgba(0, 0, 0, 0.06) 60%, rgba(0, 0, 0, 0.3) 100%), var(--wood-down);
+  box-shadow: 6px 0 10px -4px rgba(0, 0, 0, 0.5);
+}
+.case-stile-right {
+  left: 1366px;
+  background-image: linear-gradient(270deg, rgba(0, 0, 0, 0.45) 0, rgba(255, 232, 196, 0.18) 1.5px, rgba(255, 232, 196, 0.04) 5px, rgba(0, 0, 0, 0.06) 60%, rgba(0, 0, 0, 0.3) 100%), var(--wood-down);
+  background-position: 0 0, -200px -300px;
+  box-shadow: -6px 0 10px -4px rgba(0, 0, 0, 0.5);
+}
+/* the outer 8px either side of the stiles: the case's sides */
+.case-stile-left::before,
+.case-stile-right::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  bottom: -34px;
+  width: 8px;
+  background: linear-gradient(90deg, #3b2414, #5a3922);
+}
+.case-stile-left::before {
+  right: 100%;
+}
+.case-stile-right::before {
+  left: 100%;
+  background: linear-gradient(270deg, #3b2414, #5a3922);
+}
+.case-edge {
+  left: 34px;
+  width: 1332px;
+  height: 26px;
+  background-color: var(--wood);
+  background-image: linear-gradient(180deg, rgba(255, 232, 196, 0.5) 0, rgba(255, 232, 196, 0.16) 1.5px, transparent 5px, rgba(0, 0, 0, 0.1) 55%, rgba(0, 0, 0, 0.42) 100%), var(--wood-across);
+  background-size: 100% 100%, 1024px 512px;
+  box-shadow: 0 10px 14px -4px rgba(0, 0, 0, 0.55), 0 2px 2px rgba(0, 0, 0, 0.5);
+}
+.case-edge-1 {
+  background-position: 0 0, -340px -120px;
+}
+.case-edge-2 {
+  background-position: 0 0, -700px -300px;
 }
 
-.shelf {
-  position: relative;
-  transform-style: preserve-3d;
-  padding-top: 12px;
-  /* on the back panel: light from above on each shelf, shadow under the board above */
-  background:
-    radial-gradient(ellipse 55% 85% at 50% 100%, rgba(255, 196, 130, 0.1), transparent 70%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.12) 40px, transparent 80px);
-}
-/* low enough that the board above hides the books' tops, as it would from the front */
-.shelf-row {
-  display: flex;
-  align-items: flex-end;
-  height: 266px;
-  list-style: none;
-  margin: 0;
-  padding: 0 4px;
-  transform-style: preserve-3d;
-  transform: translateZ(calc(var(--depth) - 10px));
-}
-.strip-cell,
-.book-cell {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-  min-width: 0;
-  flex: 1 1 0;
-  transform-style: preserve-3d;
-}
+/* ── The unlabelled books: boxes, spine out ── */
 
-/* A strip of unlabelled books. It grows to fill the shelf; the books that don't fit wrap upward,
-   far out of view, so no book is ever shown cut in half. */
-.strip {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-wrap: wrap-reverse;
-  align-content: flex-start;
-  align-items: flex-start;
-  gap: 600px 1px;
-  padding: 0 2px;
-}
-.strip-lead {
-  justify-content: flex-end;
-}
-/* the books in the visible row share the last few pixels, so no strip ends in a gap */
-.strip > .filler {
-  flex-grow: 1;
-  max-width: calc(var(--t) + 26px);
-}
-.strip-start {
-  flex: none;
-  width: 0;
-  height: 0;
-}
-.filler {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding-top: 12px;
-  flex: none;
+.filler-box {
+  left: 0;
+  top: 0;
   width: var(--t);
   height: var(--h);
-  border-radius: 3px 3px 1px 1px;
-  color: #b49a63;
-  --ink: #9c8556;
-  background:
-    var(--cloth-noise),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.08) 26%, rgba(255, 255, 255, 0.02) 52%, rgba(0, 0, 0, 0.55)),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.3)),
-    var(--cloth);
-  box-shadow:
-    -5px -2px 10px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.3);
-}
-.filler.jacketed {
-  /* a paper dust jacket with a coloured band */
-  color: #4b3a28;
-  --ink: #6d5a43;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.12) 26%, rgba(0, 0, 0, 0.4)),
-    linear-gradient(180deg, transparent 18%, var(--band) 18% 30%, transparent 30%),
-    var(--cloth);
-}
-/* leans left against the book before it; the gap at its foot (set inline) makes them touch */
-.filler.leaning {
-  transform: rotateZ(-5deg);
-  transform-origin: bottom left;
-}
-.faux-label {
-  /* a title you can't quite read from here */
-  display: block;
-  width: 58%;
-  margin-top: 18%;
-  border-top: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  opacity: 0.6;
-}
-.faux-1 {
-  height: 34%;
-}
-.faux-2 {
-  height: 20%;
-  background: rgba(0, 0, 0, 0.2);
-}
-.bookend {
-  flex: none;
-  align-self: flex-start;
-  width: 13px;
-  height: 116px;
-  margin: 0 4px 0 8px;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(90deg, #6e5530, #d6b46c 38%, #9a7b43 62%, #5c4422);
-  box-shadow: -4px -1px 8px rgba(0, 0, 0, 0.5);
-}
-.stack {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  margin: 0 14px 0 8px;
-}
-.stack-book {
-  display: block;
-  border-radius: 2px;
-  background:
-    var(--cloth-noise),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.45)),
-    var(--cloth);
-  box-shadow:
-    inset 0 -2px 0 rgba(239, 228, 204, 0.22),
-    0 -2px 6px rgba(0, 0, 0, 0.4);
-}
-.stack-book:nth-child(2n) {
-  margin-left: 8px;
-}
-.stack-book:nth-child(3n) {
-  margin-left: -6px;
-}
-
-/* a shelf board: its front edge at the front of the case, its top running back to the panel */
-.shelf-board {
-  position: relative;
-  height: 30px;
+  transform-origin: 0 0;
   transform-style: preserve-3d;
-  transform: translateZ(var(--depth));
-  background:
-    linear-gradient(180deg, rgba(255, 228, 185, 0.32) 0 1px, rgba(255, 228, 185, 0.1) 1px 4px, transparent 4px 70%, rgba(0, 0, 0, 0.45)),
-    var(--grain),
-    linear-gradient(180deg, #8a5634 0, #6b422a 40%, #4b2d1b 100%);
-  background-size: auto, 600px 240px, auto;
-  box-shadow: 0 16px 20px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
 }
-.shelf-board::before {
+.filler-box > * {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.filler-spine {
+  inset: 0;
+  transform: translateZ(calc(var(--d) / 2));
+  border-radius: 3px 3px 1px 1px / 5px 5px 1px 1px;
+  background-color: var(--cloth);
+  background-size: 100% 100%, 100% 100%, 128px 128px;
+}
+/* cloth and leather: rounded across, darker at head and tail */
+.cloth,
+.fb-spine-inner.cloth {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.04) 3px, transparent 12px, transparent calc(100% - 16px), rgba(0, 0, 0, 0.32) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.66) 0, rgba(0, 0, 0, 0.3) 6%, rgba(0, 0, 0, 0.04) 18%, rgba(255, 255, 255, 0.15) 34%, rgba(255, 255, 255, 0.07) 50%, rgba(0, 0, 0, 0.1) 72%, rgba(0, 0, 0, 0.36) 92%, rgba(0, 0, 0, 0.7) 100%),
+    var(--cloth-tex);
+}
+.leather,
+.fb-spine-inner.leather {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.04) 3px, transparent 12px, transparent calc(100% - 16px), rgba(0, 0, 0, 0.32) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.66) 0, rgba(0, 0, 0, 0.3) 6%, rgba(0, 0, 0, 0.04) 18%, rgba(255, 255, 255, 0.2) 34%, rgba(255, 255, 255, 0.08) 50%, rgba(0, 0, 0, 0.1) 72%, rgba(0, 0, 0, 0.36) 92%, rgba(0, 0, 0, 0.7) 100%),
+    var(--leather-tex);
+}
+/* spine furniture: raised bands, gilt rules, a blank label */
+.finish-bands::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 100%;
-  height: var(--depth);
-  transform-origin: bottom;
-  transform: rotateX(90deg);
-  background:
-    /* the books' shadow falls on the board just behind its edge */
-    linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55) 20%, rgba(0, 0, 0, 0.75)),
-    var(--grain),
-    #6a4129;
-  background-size: auto, 600px 240px, auto;
+  top: 11%;
+  bottom: 13%;
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0, rgba(255, 255, 255, 0.3) 1.5px, rgba(255, 255, 255, 0.05) 3.5px, rgba(0, 0, 0, 0.45) 6px, rgba(0, 0, 0, 0.18) 8px, transparent 10px, rgba(207, 174, 104, 0) 12px, rgba(207, 174, 104, 0.7) 12px 13px, rgba(207, 174, 104, 0) 13px);
+  background-size: 100% 25%;
+  background-repeat: repeat-y;
 }
-
-/* ── A reviewed book: a spine standing on the shelf ── */
-
-.pose {
-  position: relative;
-  flex: none;
-  display: flex;
-  align-items: flex-end;
-  transform-style: preserve-3d;
-}
-.pose-lean {
-  margin: 0 6px 0 2px;
-}
-.pose-flat {
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  margin: 0 10px 0 6px;
-}
-.under {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.flat-slot {
-  position: relative;
-  width: var(--h);
-  height: var(--t);
-  margin-left: 6px;
-  transform-style: preserve-3d;
-}
-.flat-turn {
+.finish-rules::before {
+  content: "";
   position: absolute;
-  left: calc((var(--h) - var(--t)) / 2);
-  top: calc((var(--t) - var(--h)) / 2);
-  width: var(--t);
+  left: 2px;
+  right: 2px;
+  top: 9px;
+  bottom: 9px;
+  opacity: 0.78;
+  background-image: linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt));
+  background-repeat: no-repeat;
+  background-size: 100% 2px, 100% 1px, 100% 1px, 100% 2px;
+  background-position: 0 0, 0 5px, 0 calc(100% - 5px), 0 100%;
+}
+.labelled::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: calc(11% + 13px);
+  height: calc(19% - 16px);
+  opacity: 0.92;
+  background-color: var(--lb, #201410);
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 22%, rgba(255, 255, 255, 0.08) 38%, transparent 60%, rgba(0, 0, 0, 0.5));
+  box-shadow: inset 0 1.5px 0 var(--gilt), inset 0 -1.5px 0 var(--gilt);
+}
+/* the covers, seen edge-on from the shelf: in the shelf's shade */
+.filler-side {
+  top: 0;
+  left: calc((var(--t) - var(--d)) / 2);
+  width: var(--d);
   height: var(--h);
-  transform: rotateZ(90deg);
-  transform-style: preserve-3d;
+  background:
+    linear-gradient(rgba(6, 3, 1, 0.5), rgba(6, 3, 1, 0.5)),
+    var(--cloth-tex) 0 0 / 128px 128px,
+    var(--cloth);
+}
+.filler-side-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--t) / 2));
+}
+.filler-side-right {
+  transform: rotateY(90deg) translateZ(calc(var(--t) / 2));
+}
+/* the top: the pages, in a thin edge of the boards */
+.filler-top,
+.fb-top {
+  background:
+    repeating-linear-gradient(0deg, rgba(74, 61, 40, 0.28) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 30%),
+    #c4b89b;
+  box-shadow: inset 0 0 0 2px var(--cloth);
+}
+.filler-top {
+  left: 0;
+  top: calc((var(--h) - var(--d)) / 2);
+  width: var(--t);
+  height: var(--d);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
 }
 
-.book {
-  position: relative;
-  display: block;
-  flex: none;
-  width: var(--t);
+/* ── A reviewed book on the shelf: the same box as the book in hand ── */
+
+.shelf-book {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
   height: var(--h);
+  transform-origin: 0 0;
   transform-style: preserve-3d;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: --out 0.32s cubic-bezier(0.3, 0.6, 0.3, 1);
   text-decoration: none;
   outline: none;
   cursor: pointer;
 }
-.book.is-out {
+.shelf-book.is-out {
   visibility: hidden;
 }
-/* leans left against the support book; the gap at its foot (set inline) makes them touch */
-.book.leaning {
-  transform: rotateZ(-7deg);
-  transform-origin: bottom left;
+/* under the pointer: a little out of the row */
+.room:not(.has-flight) .shelf-book:hover,
+.room:not(.has-flight) .shelf-book:focus-visible {
+  --out: 12px;
 }
-/* the spine's face: shared by the shelf book and the book in hand */
-.book-spine,
+.shelf-book:focus-visible .fb-spine-inner {
+  box-shadow: 0 0 0 2px var(--brass);
+}
+/* the spine, as printed: gilt rules at head and tail, the title, the author at the foot */
 .fb-spine-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 9px 0 8px;
-  border-radius: 4px 4px 2px 2px;
-  background:
-    var(--cloth-noise),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.16) 26%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.5)),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.25)),
-    var(--cloth);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+  padding: 20px 0 17px;
+  border-radius: 3px 3px 1px 1px / 5px 5px 1px 1px;
+  background-color: var(--cloth);
+  background-size: 100% 100%, 100% 100%, 128px 128px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.5);
 }
-.book-spine {
+.fb-spine-inner::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.3),
-    -5px -2px 10px rgba(0, 0, 0, 0.45);
+  left: 3px;
+  right: 3px;
+  top: 9px;
+  bottom: 8px;
+  opacity: 0.85;
+  background-image: linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt));
+  background-repeat: no-repeat;
+  background-size: 100% 2px, 100% 1px, 100% 1px, 100% 1px, 100% 2px;
+  background-position: 0 0, 0 5px, 0 calc(100% - 82px), 0 calc(100% - 5px), 0 100%;
 }
-/* raised bands across the spine */
-.rib {
-  display: block;
-  flex: none;
-  width: 100%;
-  height: 5px;
-  margin: 6px 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.35));
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-  border-top: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
-}
-.filler .rib {
-  opacity: 0.55;
-}
-.spine-label {
+.spine-title {
   flex: 1;
   min-height: 0;
-  display: flex;
-  justify-content: center;
-  width: calc(100% - 8px);
-  margin: 4px 0;
-  padding: 6px 0;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.22);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent),
-    inset 0 0 0 3px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+  writing-mode: vertical-rl;
+  /* sideways: apostrophes and dashes turn with the letters */
+  text-orientation: sideways;
+  transform: rotate(180deg);
+  text-align: center;
   overflow: hidden;
+  font: 700 15px/1.08 var(--display), Garamond, "Times New Roman", serif;
+  letter-spacing: 0.015em;
+  color: var(--gilt-text);
+  text-shadow: 0.6px 0.6px 0 rgba(0, 0, 0, 0.65), -0.4px -0.4px 0 rgba(255, 240, 200, 0.18);
 }
-.book-spine-title {
+.spine-author {
+  flex: none;
+  height: 62px;
+  margin-top: 9px;
   writing-mode: vertical-rl;
   text-orientation: sideways;
   transform: rotate(180deg);
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
-  text-align: center;
-  color: var(--ink);
-  text-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.55),
-    0 -1px 0 rgba(255, 240, 200, 0.18);
-}
-.book-spine-author {
-  flex: none;
-  font-family: var(--sans);
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.85;
-  max-width: calc(var(--t) - 6px);
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  overflow: hidden;
+  text-align: center;
+  font: 600 8px/1 var(--caps), "Trajan Pro", Georgia, serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gilt-text);
 }
-.room:not(.has-flight) .book:hover,
-.room:not(.has-flight) .book:focus-visible {
-  transform: translateZ(14px) translateY(-7px);
-}
-.room:not(.has-flight) .book.leaning:hover,
-.room:not(.has-flight) .book.leaning:focus-visible {
-  transform: translateZ(14px) rotateZ(-7deg);
-}
-.book:focus-visible .book-spine {
-  box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.3),
-    0 0 0 2px var(--brass);
+/* lying flat, the spine reads across: no room for the author's rules at the foot */
+.pose-flat .spine-title {
+  font-size: 16px;
 }
 
 
@@ -522,37 +463,33 @@ a {
   transition: opacity 0.6s;
 }
 /* shown from the moment the book leaves the shelf until it's on its way back */
-.stage:not(.stage-start):not(.stage-back):not(.stage-home) .stage-backdrop {
+.stage:not(.stage-start):not(.stage-back) .stage-backdrop {
   opacity: 1;
+}
+/* the book in hand is seen from the scene's eye (perspective and origin set inline) */
+.fb-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .flybook {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 0;
+  top: 0;
   width: var(--w);
   height: var(--h);
+  transform-origin: 0 0;
   transform-style: preserve-3d;
+  pointer-events: auto;
   transition:
     transform 0.8s cubic-bezier(0.3, 0.7, 0.15, 1),
+    --shade 0.6s,
     opacity 0.3s;
-  will-change: transform;
 }
 /* these phases start from a pose the book is already in */
 .stage-start .flybook,
 .stage-unsquare .flybook {
   transition: none;
-}
-/* the last step back: from just in front of the slot, straight in, its sides fading into the
-   shelf's shadow, so only the spine is left when it lands */
-.stage-home .flybook {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.6, 1);
-}
-.stage-home .fb-front,
-.stage-home .fb-pages,
-.stage-home .fb-top,
-.stage-home .fb-back {
-  opacity: 0;
-  transition: opacity 0.24s ease-in;
 }
 /* squaring up before the cover opens: short, so the click feels answered */
 .stage-square .flybook {
@@ -577,7 +514,8 @@ a {
   font-family: var(--serif);
   border-radius: 2px 6px 6px 2px;
   background:
-    var(--cloth-noise),
+    linear-gradient(rgba(6, 3, 1, var(--shade)), rgba(6, 3, 1, var(--shade))),
+    var(--cloth-tex) 0 0 / 256px 256px,
     linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.15) 5%, rgba(255, 255, 255, 0.1) 7%, transparent 13%),
     radial-gradient(ellipse at 35% 25%, rgba(255, 255, 255, 0.1), transparent 60%),
     var(--cloth);
@@ -653,8 +591,6 @@ a {
   width: var(--d);
   height: var(--h);
   transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
-  overflow: hidden;
-  border-radius: 4px;
 }
 /* the shelf spine, drawn at shelf size and scaled up with the book: identical at the hand-over */
 .fb-spine-inner {
@@ -663,7 +599,7 @@ a {
   top: 0;
   width: var(--t);
   height: var(--h);
-  transform: scale(calc(1 / var(--spine-scale)));
+  transform: scale(var(--spine-fit));
   transform-origin: 0 0;
 }
 .fb-pages {
@@ -672,7 +608,9 @@ a {
   width: var(--d);
   height: 97%;
   transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
-  background: repeating-linear-gradient(90deg, #efe4cc 0 2px, #d3c3a3 2px 3px);
+  background:
+    linear-gradient(rgba(6, 3, 1, var(--shade)), rgba(6, 3, 1, var(--shade))),
+    repeating-linear-gradient(90deg, #efe4cc 0 2px, #d3c3a3 2px 3px);
 }
 .fb-top {
   left: 0;
@@ -680,12 +618,14 @@ a {
   width: calc(var(--w) - 3px);
   height: var(--d);
   transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 2px));
-  background: repeating-linear-gradient(0deg, #efe4cc 0 2px, #d3c3a3 2px 3px);
 }
 .fb-back {
   inset: 0;
   transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
-  background: var(--cloth);
+  background:
+    linear-gradient(rgba(6, 3, 1, var(--shade)), rgba(6, 3, 1, var(--shade))),
+    var(--cloth-tex) 0 0 / 256px 256px,
+    var(--cloth);
   border-radius: 6px 2px 2px 6px;
 }
 .stage-close {
@@ -704,7 +644,7 @@ a {
   opacity: 0;
   transition: opacity 0.4s 0.3s;
 }
-.stage:not(.stage-start):not(.stage-back):not(.stage-home) .stage-close {
+.stage:not(.stage-start):not(.stage-back) .stage-close {
   opacity: 1;
 }
 
@@ -1212,39 +1152,16 @@ a {
 
 /* ── Small screens ── */
 
+/* a phone: the case at a readable size, and the shelves scroll sideways */
 @media (max-width: 720px) {
   .room {
-    width: 100%;
-    perspective: none;
-  }
-  /* no perspective on a phone: thinner sides, and the depth parts lie flat out of the way */
-  .case {
-    --post: 14px;
-  }
-  .case-wall {
-    display: none;
-  }
-  /* each shelf scrolls sideways; a little room between the books instead of whole strips */
-  .shelf-row {
-    height: 250px;
-    max-height: none;
-    overflow-x: auto;
-  }
-  .strip-cell {
-    flex: none;
-    width: 30px;
-  }
-  .book-cell {
-    flex: none !important;
-  }
-  .book-cell .strip {
-    flex: none;
-    width: 70px;
+    --k: tan(atan2(100svh - 120px, 848px));
+    place-items: center start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book,
+  .shelf-book,
   .flybook,
   .stage-backdrop {
     transition: none;
