@@ -1,0 +1,27 @@
+{
+  "slug": "george-william-russell-the-national-being",
+  "repo": "george-william-russell_the-national-being",
+  "title": "The National Being",
+  "subtitle": "Some Thoughts on an Irish Polity",
+  "author": "George William Russell",
+  "abstract": "An Irish writer presents his vision of an independent Irish nation.",
+  "genres": [
+    "Nonfiction"
+  ],
+  "subjects": [
+    "Cooperation",
+    "Ireland--Economic conditions",
+    "Ireland--Politics and government"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/george-william-russell/the-national-being",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/8104",
+    "https://archive.org/details/natlbeingsometho00russiala"
+  ],
+  "fetchedAt": "2026-12-05T15:23:56.084Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

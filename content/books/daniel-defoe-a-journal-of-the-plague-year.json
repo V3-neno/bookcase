@@ -1,0 +1,28 @@
+{
+  "slug": "daniel-defoe-a-journal-of-the-plague-year",
+  "repo": "daniel-defoe_a-journal-of-the-plague-year",
+  "title": "A Journal of the Plague Year",
+  "subtitle": null,
+  "author": "Daniel Defoe",
+  "abstract": "An account of one man’s survival in London during the Great Plague of 1665.",
+  "genres": [
+    "Nonfiction"
+  ],
+  "subjects": [
+    "Historical fiction",
+    "Great Fire, London, England, 1666--Fiction",
+    "Plague--Fiction",
+    "London (England)--History--17th century--Fiction"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/daniel-defoe/a-journal-of-the-plague-year",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/376",
+    "https://catalog.hathitrust.org/Record/009793316"
+  ],
+  "fetchedAt": "2026-12-05T15:23:50.549Z",
+  "openingFiles": [
+    "a-journal-of-the-plague-year.xhtml"
+  ]
+}

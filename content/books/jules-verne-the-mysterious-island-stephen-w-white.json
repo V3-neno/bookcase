@@ -1,0 +1,31 @@
+{
+  "slug": "jules-verne-the-mysterious-island-stephen-w-white",
+  "repo": "jules-verne_the-mysterious-island_stephen-w-white",
+  "title": "The Mysterious Island",
+  "subtitle": null,
+  "author": "Jules Verne",
+  "abstract": "Five Americans, balloon-wrecked on a deserted island, must find a way to survive while revealing the island’s strange mysteries.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Science fiction",
+    "Adventure stories",
+    "Castaways--Fiction",
+    "Islands of the Pacific--Fiction"
+  ],
+  "collections": [
+    "Voyages Extraordinaires"
+  ],
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/jules-verne/the-mysterious-island/stephen-w-white",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/8993",
+    "https://www.pgdp.org/ols/tools/biblio.php?id=projectID3ebefc797e212"
+  ],
+  "fetchedAt": "2026-12-05T15:23:57.762Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1.xhtml"
+  ]
+}

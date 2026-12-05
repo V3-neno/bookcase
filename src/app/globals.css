@@ -1,26 +1,629 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night: #120d0a;
+  --walnut: #4a2e1c;
+  --walnut-dark: #2c1a10;
+  --walnut-light: #6d4429;
+  --brass: #c9a35c;
+  --brass-dim: #8f733f;
+  --paper: #f4ecdc;
+  --paper-2: #e9dcc3;
+  --ink: #2a211b;
+  --ink-soft: #5d5046;
+  --serif: var(--font-garamond), "EB Garamond", Georgia, serif;
+  --sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--night);
+  color: var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--serif);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(255, 196, 120, 0.18), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%),
+    var(--night);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ── Header and footer ── */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 0;
+}
+.wordmark {
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--paper);
+}
+.wordmark span {
+  color: var(--brass);
+}
+.site-tagline {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9a88f;
+}
+.site-footer {
+  max-width: 72rem;
+  margin: 4rem auto 0;
+  padding: 2rem 1.5rem 3rem;
+  border-top: 1px solid rgba(201, 163, 92, 0.2);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #a89880;
+}
+.site-footer a {
+  color: var(--brass);
+}
+
+/* ── The bookcase ── */
+
+.bookcase-scene {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 0;
+  perspective: 1600px;
+  perspective-origin: 50% 30%;
+}
+.bookcase {
+  --tilt-x: 4deg;
+  --tilt-y: 0deg;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  padding: 0 22px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, var(--walnut-dark) 0 22px, transparent 22px calc(100% - 22px), var(--walnut-dark) calc(100% - 22px)),
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #24160d, #1a100a);
+  box-shadow:
+    0 40px 80px -20px rgba(0, 0, 0, 0.8),
+    inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+.bookcase-crown,
+.bookcase-base {
+  height: 26px;
+  margin: 0 -22px;
+  background: linear-gradient(180deg, var(--walnut-light), var(--walnut) 40%, var(--walnut-dark));
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.bookcase-base {
+  height: 34px;
+  border-radius: 2px 2px 6px 6px;
+}
+
+.shelf {
+  position: relative;
+  transform-style: preserve-3d;
+  padding: 34px 18px 0;
+  /* lamp light falls onto the top of each shelf */
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 190, 110, 0.09), transparent 70%);
+}
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 280px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 6px;
+  transform-style: preserve-3d;
+}
+.shelf-books li {
+  transform-style: preserve-3d;
+}
+.shelf-plank {
+  position: relative;
+  height: 22px;
+  margin: 0 -18px;
+  background: linear-gradient(180deg, var(--walnut-light) 0 3px, var(--walnut) 3px 60%, var(--walnut-dark));
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55);
+  transform: translateZ(40px);
+}
+/* shelf dressing: a bookend, a stack lying flat, and unlabelled books in shadow */
+.dressing {
+  /* only the dressing is clipped at the side post: clipping the shelf would flatten the 3D books */
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-left: 10px;
+  padding-top: 20px;
+}
+.bookend {
+  flex: none;
+  width: 14px;
+  height: 120px;
+  margin-right: 34px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--brass-dim), var(--brass) 45%, #7a6033);
+  box-shadow: -6px 0 12px rgba(0, 0, 0, 0.45);
+}
+.stack {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 46px;
+}
+.stack-book {
+  display: block;
+  height: 30px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.35)),
+    var(--cloth);
+  filter: brightness(0.75);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.stack-book:nth-child(2) {
+  margin-left: 8px;
+}
+.stack-book:nth-child(3) {
+  margin-left: -4px;
+}
+.filler {
+  flex: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  width: var(--t);
+  height: var(--h);
+  border-radius: 3px 3px 2px 2px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.06) 30%, rgba(0, 0, 0, 0.45)),
+    var(--cloth);
+  --ink: #6f6048;
+  filter: brightness(0.62) saturate(0.8);
+}
+.filler.leaning {
+  transform: rotateZ(-6deg);
+  transform-origin: bottom left;
+  margin-left: 14px;
+  margin-right: 6px;
+}
+
+/* ── A book: spine (front), cover (right side) and page edges (top) ── */
+
+.book {
+  --d: 150px; /* how deep the book goes into the shelf */
+  position: relative;
+  display: block;
+  width: var(--t);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  text-decoration: none;
+  outline: none;
+}
+.book-spine,
+.book-cover,
+.book-pages {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.book-spine {
+  inset: 0;
+  transform: translateZ(calc(var(--d) / 2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 12px;
+  border-radius: 3px 3px 2px 2px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.1) 30%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.4)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    var(--cloth);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.book-band {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-bottom: 3px;
+  background: linear-gradient(90deg, transparent 8%, var(--ink) 8% 92%, transparent 92%);
+  opacity: 0.75;
+}
+.book-spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  transform: rotate(180deg);
+  flex: 1;
+  margin: 10px 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-align: center;
+  max-height: calc(var(--h) - 80px);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.book-spine-author {
+  font-family: var(--sans);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  max-width: calc(var(--t) - 6px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-cover {
+  top: 0;
+  left: calc((var(--t) - var(--d)) / 2);
+  width: var(--d);
+  height: var(--h);
+  transform: rotateY(90deg) translateZ(calc(var(--t) / 2));
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15)),
+    var(--cloth);
+  border-radius: 2px;
+}
+.book-pages {
+  left: 0;
+  top: calc((var(--h) - var(--d)) / 2);
+  width: var(--t);
+  height: var(--d);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  background: repeating-linear-gradient(90deg, #efe4cc 0 2px, #d6c6a6 2px 3px);
+}
+
+.book:hover,
+.book:focus-visible,
+.book.is-selected {
+  transform: translateZ(46px) translateY(-14px) rotateY(-16deg);
+}
+.book:focus-visible .book-spine {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 0 0 2px var(--brass);
+}
+
+/* ── The plaque under the case ── */
+
+.plaque {
+  position: relative;
+  max-width: 34rem;
+  margin: 2.2rem auto 0;
+  padding: 1.4rem 1.8rem 1.5rem;
+  text-align: center;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #3a2a18, #24180e);
+  border: 1px solid rgba(201, 163, 92, 0.35);
+  box-shadow:
+    0 20px 40px -18px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.plaque-kicker {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.plaque-title {
+  margin-top: 0.35rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+.plaque-author {
+  margin-top: 0.2rem;
+  font-style: italic;
+  color: #d9c9ac;
+}
+.plaque-abstract {
+  margin-top: 0.8rem;
+  color: #cbbb9f;
+  line-height: 1.5;
+}
+.plaque-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.45rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--night);
+  background: var(--brass);
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.plaque-link:hover {
+  background: #dcb978;
+}
+
+/* ── Small screens: each shelf scrolls sideways ── */
+
+@media (max-width: 720px) {
+  .bookcase-scene {
+    perspective: none;
+    padding-top: 1.5rem;
+  }
+  .bookcase {
+    transform: none;
+  }
+  .shelf {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .shelf-books {
+    min-height: 250px;
+    padding-right: 60px;
+  }
+  .shelf-books li {
+    scroll-snap-align: start;
+  }
+  .dressing .filler:nth-child(n + 5),
+  .dressing .stack {
+    display: none;
+  }
+  .plaque-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookcase,
+  .book {
+    transition: none;
+  }
+}
+
+/* ── A book's page ── */
+
+.book-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 3.5rem;
+}
+.book-aside {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+@media (max-width: 860px) {
+  .book-page {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .book-aside {
+    position: static;
+  }
+}
+.cover-stage {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 2rem;
+}
+.cover {
+  position: relative;
+  width: 13rem;
+  aspect-ratio: 2 / 3;
+  transform: rotateY(-22deg) rotateX(4deg);
+  transform-style: preserve-3d;
+  border-radius: 2px 6px 6px 2px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0 7%, rgba(255, 255, 255, 0.12) 8%, transparent 14%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    var(--cloth);
+  color: var(--ink);
+  box-shadow:
+    18px 22px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 1.2rem 1.5rem 1.8rem;
+  text-align: center;
+}
+.cover::after {
+  /* page edges */
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: -12px;
+  width: 12px;
+  transform: rotateY(90deg);
+  transform-origin: left;
+  background: repeating-linear-gradient(0deg, #efe4cc 0 2px, #d3c2a1 2px 3px);
+}
+.cover-frame {
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+  padding: 1.2rem 0.6rem;
+}
+.cover-title {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.cover-author {
+  margin-top: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.facts {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #c9b99c;
+}
+.facts dt {
+  margin-top: 0.9rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.read-free {
+  display: block;
+  margin-top: 1.4rem;
+  padding: 0.7rem 1rem;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--night);
+  background: var(--brass);
+  border-radius: 4px;
+}
+.read-free:hover {
+  background: #dcb978;
+}
+
+/* the review is set on paper */
+.sheet {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    linear-gradient(180deg, var(--paper), var(--paper-2));
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 3rem clamp(1.4rem, 5vw, 4rem) 3.5rem;
+  box-shadow:
+    0 30px 60px -25px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.sheet-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+.sheet-back:hover {
+  color: var(--ink);
+}
+.sheet h1 {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+.sheet .byline {
+  margin-top: 0.4rem;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+.sheet .rule {
+  margin: 1.8rem 0 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(42, 33, 27, 0.4), transparent);
+}
+.review {
+  font-size: 1.16rem;
+  line-height: 1.7;
+}
+.review > p:first-child {
+  font-size: 1.28rem;
+  line-height: 1.6;
+}
+.review > p:first-child::first-letter {
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.82;
+  padding: 0.08em 0.1em 0 0;
+  color: #6b1f24;
+}
+.review h2 {
+  margin-top: 2.4rem;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+.review h3 {
+  margin-top: 1.6rem;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+.review p,
+.review ul,
+.review ol,
+.review blockquote {
+  margin-top: 0.9rem;
+}
+.review ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.review ol {
+  list-style: decimal;
+  padding-left: 1.3rem;
+}
+.review li + li {
+  margin-top: 0.3rem;
+}
+.review blockquote {
+  border-left: 2px solid rgba(107, 31, 36, 0.5);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.review a {
+  color: #6b1f24;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.provenance {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(42, 33, 27, 0.2);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.provenance h2 {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.provenance ul {
+  margin-top: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+.provenance a {
+  color: #6b1f24;
 }

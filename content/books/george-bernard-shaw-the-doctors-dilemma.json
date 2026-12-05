@@ -1,0 +1,26 @@
+{
+  "slug": "george-bernard-shaw-the-doctors-dilemma",
+  "repo": "george-bernard-shaw_the-doctors-dilemma",
+  "title": "The Doctor’s Dilemma",
+  "subtitle": null,
+  "author": "George Bernard Shaw",
+  "abstract": "A doctor must decide which patient is worthy of his newly discovered cure: a talented but amoral artist, or a good-hearted but undistinguished public servant.",
+  "genres": [
+    "Drama"
+  ],
+  "subjects": [
+    "Physicians--Drama"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/george-bernard-shaw/the-doctors-dilemma",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/5069",
+    "https://www.gutenberg.org/ebooks/5070",
+    "https://archive.org/details/doctorsdilemmage0000bern"
+  ],
+  "fetchedAt": "2026-12-05T15:23:53.963Z",
+  "openingFiles": [
+    "act-1.xhtml"
+  ]
+}

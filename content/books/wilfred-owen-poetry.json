@@ -1,0 +1,27 @@
+{
+  "slug": "wilfred-owen-poetry",
+  "repo": "wilfred-owen_poetry",
+  "title": "Poetry",
+  "subtitle": null,
+  "author": "Wilfred Owen",
+  "abstract": "A collection of Wilfred Owen’s published poems.",
+  "genres": [
+    "Poetry"
+  ],
+  "subjects": [
+    "World War, 1914-1918--Poetry",
+    "English poetry--20th century",
+    "War poetry"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/wilfred-owen/poetry",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/1034",
+    "https://catalog.hathitrust.org/Record/100547417"
+  ],
+  "fetchedAt": "2026-12-05T15:24:00.710Z",
+  "openingFiles": [
+    "poetry.xhtml"
+  ]
+}

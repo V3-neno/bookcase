@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Bookcase
 
-## Getting Started
+Public-domain classics on a 3D bookcase. Each book has a page written only from its sources (the publisher's description and the book's own opening) and checked sentence by sentence against them.
 
-First, run the development server:
+## How it works
+
+```
+Standard Ebooks (GitHub)  ──►  scripts/fetch-books.ts  ──►  pipeline/sources/<slug>/*.md  +  pipeline/jobs/<slug>.json
+                                                                          │
+                                         page-engine (run locally) ◄──────┘
+                                                   │
+                                                   ▼
+                                    content/books/<slug>.md + .json  ──►  Next.js static site on Vercel
+```
+
+- **Sources.** [Standard Ebooks](https://standardebooks.org) produces public-domain books and dedicates its own work, including its book descriptions, to the public domain (CC0). Each book's metadata and text are read from its public GitHub repository, not scraped from the website. Per book: the publisher's description, the book details (title, author, genre, reading lists) and about 5,000 characters of the opening.
+- **Pages.** [page-engine](https://github.com/V3-neno/page-engine) (private) writes each page from those sources: outline, section by section, a fact-check per section, a grounding check on every number and quote, a coverage check, guarded proofreading. It runs on a developer's machine; the finished pages are committed. The site has no runtime dependency on it and no API keys.
+- **Site.** Next.js (App Router, Cache Components). Every page is prerendered from the files in `content/books/`.
+
+## Adding books
+
+Needs `../page-engine` built (`npm run build` there) and an AI Gateway key in its `.env` as `AI_GATEWAY_API_KEY`.
+
+```bash
+npx tsx scripts/fetch-books.ts --count 5                          # five random books not on the shelf yet
+npx tsx scripts/fetch-books.ts --repo mary-shelley_frankenstein   # or a specific one (its GitHub repo name)
+
+node --env-file=../page-engine/.env ../page-engine/dist/cli.js compose pipeline/jobs/*.json \
+  --store .page-engine --out content/books --concurrency 4
+```
+
+page-engine only recomposes a book when its sources or job changed, so rerunning over every job is cheap. A page that fails its checks is not written; the book then stays off the shelf (the site only shows books with a page). Cost is about $0.07 per book with the job's default models.
+
+The page layout comes from the `brief` in each job (written by `fetch-books.ts`): what the book is, background and reception, what reading it is like, who it suits.
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

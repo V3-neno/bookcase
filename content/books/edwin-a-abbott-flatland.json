@@ -1,0 +1,27 @@
+{
+  "slug": "edwin-a-abbott-flatland",
+  "repo": "edwin-a-abbott_flatland",
+  "title": "Flatland",
+  "subtitle": "A Romance of Many Dimensions",
+  "author": "Edwin A. Abbott",
+  "abstract": "A square is pulled out of his reality by a sphere, and shown the meaning of three dimensions.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Fourth dimension"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/edwin-a-abbott/flatland",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/201",
+    "https://archive.org/details/flatlandromanceo1884abbo"
+  ],
+  "fetchedAt": "2026-12-05T15:23:51.870Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1.xhtml",
+    "chapter-2.xhtml"
+  ]
+}

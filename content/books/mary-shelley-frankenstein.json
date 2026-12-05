@@ -1,0 +1,37 @@
+{
+  "slug": "mary-shelley-frankenstein",
+  "repo": "mary-shelley_frankenstein",
+  "title": "Frankenstein",
+  "subtitle": "Or, the Modern Prometheus",
+  "author": "Mary Shelley",
+  "abstract": "A tragic scientist creates a monster in his laboratory.",
+  "genres": [
+    "Horror",
+    "Science Fiction"
+  ],
+  "subjects": [
+    "Science fiction",
+    "Horror tales",
+    "Gothic fiction (Literary genre)",
+    "Scientists--Fiction",
+    "Monsters--Fiction",
+    "Frankenstein, Victor (Fictitious character)--Fiction",
+    "Frankenstein's monster (Fictitious character)--Fiction"
+  ],
+  "collections": [
+    "The Guardian’s Best 100 Novels in English (2015)",
+    "The BBC’s 100 Greatest British Novels (2015)",
+    "The Guardian’s 100 Best Novels of All Time (2026)",
+    "The Guardian’s 100 Greatest Novels of All Time (2003)"
+  ],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/mary-shelley/frankenstein",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/42324",
+    "https://archive.org/details/frankensteinormo00shel_9"
+  ],
+  "fetchedAt": "2026-12-05T15:23:59.024Z",
+  "openingFiles": [
+    "letter-1.xhtml"
+  ]
+}

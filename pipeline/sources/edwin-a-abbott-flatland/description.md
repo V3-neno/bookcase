@@ -1,0 +1,5 @@
+# Flatland: the publisher's description
+
+*Flatland* is uniquely both a social critique and a primer on multi-dimensional geometry. Written in two parts in 1884 by [Edwin A. Abbott](https://standardebooks.org/ebooks/edwin-a-abbott), an English mathematician and theologian, it tells the story of a square living in Flatland: a two-dimensional realm. After a dream of a restrictive one-dimensional existence and the difficulties this poses, he is visited by a sphere from a three-dimensional space who wishes to enlighten him into the ways of “Upward, yet not Northward.”
+
+Edwin A. Abbott wrote other theological fiction and non-fiction (including several biographies), but he is best remembered for *Flatland*. While it was mostly forgotten after publication, it received a revived interest from the 1960s onwards, and has more recently had several sequels and film adaptations. This edition of *Flatland* is based on the second published edition and includes its preface, which in part attempts to address some of the contemporary accusations of misogyny.
