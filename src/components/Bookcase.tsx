@@ -7,6 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 
 /** How the book is held: turned a little, so its thickness shows */
 const IN_HAND = "translate(-50%, -50%) rotateY(-14deg) rotateX(3deg)";
+/** How far in front of its slot the book stops, square, before it slides in */
+const PULL_OUT = 90;
 /** Square to the reader, front cover in the screen plane: where the open book takes over */
 const FRONTAL = "translate(-50%, -50%) translateZ(calc(var(--d) * -0.5))";
 
@@ -209,9 +211,10 @@ interface Flight {
   from: DOMRect;
   /**
    * start: on the shelf · out: in hand · square: turning square to open · open: being read ·
-   * unsquare: just closed, square · back: going back to the shelf
+   * unsquare: just closed, square · back: flying to just in front of its slot, already square to
+   * the eye · home: sliding straight in
    */
-  phase: "start" | "out" | "square" | "open" | "unsquare" | "back";
+  phase: "start" | "out" | "square" | "open" | "unsquare" | "back" | "home";
   /** The open book was asked to close */
   closing?: boolean;
 }
@@ -293,7 +296,8 @@ export function Bookcase({ books }: { books: ShelfBook[] }) {
   // The book in hand reached a pose: back on the shelf, or square and ready to open
   const arrived = () => {
     if (flight?.phase === "square") return setFlight({ ...flight, phase: "open" });
-    if (flight?.phase !== "back") return;
+    if (flight?.phase === "back") return setFlight({ ...flight, phase: "home" });
+    if (flight?.phase !== "home") return;
     const slug = flight.book.slug;
     setFlight(null);
     spineRefs.current.get(slug)?.focus({ preventScroll: true });
@@ -514,18 +518,27 @@ function FlyingBook({
   // scale3d, not scale(): scale() leaves z alone, and after the turn the book's width runs along z.
   // Pushed back by exactly half the scaled width, the spine lies in the screen plane, at the
   // shelf spine's real size and place (measured: within a pixel).
-  const onShelf = `translate(-50%, -50%) translate(${dx}px, ${dy}px) translateZ(${(-scale * w) / 2}px) scale3d(${scale}, ${scale}, ${scale}) rotateZ(${angle}deg) rotateY(90deg)`;
+  //
+  // The return comes in two steps: square to the screen, it stops `pull` px in front of its slot,
+  // then slides straight in while its sides fade into the shelf's shadow (CSS, .stage-home). Seen
+  // off-centre, perspective shows a book's side even when it's exactly square; squaring it to the
+  // eye instead would stretch its spine by up to 9% and make it jump in size as it lands.
+  const atSlot = (pull: number) =>
+    `translate(-50%, -50%) translate(${dx}px, ${dy}px) translateZ(${pull - (scale * w) / 2}px) scale3d(${scale}, ${scale}, ${scale}) rotateZ(${angle}deg) rotateY(90deg)`;
+  const onShelf = atSlot(0);
   const transform = reduced
     ? "translate(-50%, -50%)"
     : phase === "out"
       ? IN_HAND
       : phase === "square" || phase === "unsquare"
         ? FRONTAL
-        : onShelf;
+        : phase === "back"
+          ? atSlot(PULL_OUT)
+          : onShelf;
 
-  // In reduced motion there's no flight to end, so "back" ends at once
+  // In reduced motion there's no flight to end, so "back" and "home" end at once
   useEffect(() => {
-    if (reduced && phase === "back") onArrived();
+    if (reduced && (phase === "back" || phase === "home")) onArrived();
   }, [reduced, phase, onArrived]);
 
   const { cloth, ink } = book.look;
