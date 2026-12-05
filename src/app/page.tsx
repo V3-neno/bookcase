@@ -7,6 +7,7 @@ export default function Home() {
     title: b.title,
     author: b.author,
     abstract: b.abstract,
+    form: b.form,
     genres: b.genres,
     look: bookLook(b.slug),
   }));

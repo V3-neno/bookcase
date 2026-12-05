@@ -1,0 +1,28 @@
+{
+  "slug": "w-w-jacobs-the-lady-of-the-barge",
+  "repo": "w-w-jacobs_the-lady-of-the-barge",
+  "title": "The Lady of the Barge",
+  "subtitle": null,
+  "author": "W. W. Jacobs",
+  "abstract": "An anthology of several of W. W. Jacobs’ most famous short stories.",
+  "genres": [
+    "Fiction",
+    "Shorts"
+  ],
+  "subjects": [
+    "Short stories, English",
+    "Magic--Fiction",
+    "Amulets--Fiction"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/w-w-jacobs/the-lady-of-the-barge",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/12133",
+    "https://archive.org/details/ladyofbarge00jaco"
+  ],
+  "fetchedAt": "2026-12-05T15:45:17.131Z",
+  "openingFiles": [
+    "the-lady-of-the-barge.xhtml"
+  ]
+}

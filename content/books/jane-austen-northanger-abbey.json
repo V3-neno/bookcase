@@ -1,0 +1,35 @@
+{
+  "slug": "jane-austen-northanger-abbey",
+  "repo": "jane-austen_northanger-abbey",
+  "title": "Northanger Abbey",
+  "subtitle": null,
+  "author": "Jane Austen",
+  "abstract": "A young girl with an overactive imagination comes of age.",
+  "genres": [
+    "Fiction",
+    "Satire"
+  ],
+  "subjects": [
+    "England--Social life and customs--19th century--Fiction",
+    "Satire",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Gothic fiction",
+    "Horror tales--Appreciation--Fiction",
+    "Books and reading--Fiction",
+    "Gentry--England--Fiction",
+    "Marriage--Economic aspects--Fiction"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/jane-austen/northanger-abbey",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/121",
+    "https://archive.org/details/novelslettersofj00aust"
+  ],
+  "fetchedAt": "2026-12-05T15:45:18.502Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

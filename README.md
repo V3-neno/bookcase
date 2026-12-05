@@ -17,6 +17,12 @@ Standard Ebooks (GitHub)  ──►  scripts/fetch-books.ts  ──►  pipeline
 - **Pages.** [page-engine](https://github.com/V3-neno/page-engine) (private) writes each page from those sources: outline, section by section, a fact-check per section, a grounding check on every number and quote, a coverage check, guarded proofreading. It runs on a developer's machine; the finished pages are committed. The site has no runtime dependency on it and no API keys.
 - **Site.** Next.js (App Router, Cache Components). Every page is prerendered from the files in `content/books/`.
 
+## Reading a book
+
+Click a spine and the book comes off the shelf to the middle of the screen, cover up: kind of book, genres, title, author and Standard Ebooks' one-sentence summary. Click the cover and it opens: the review is laid out as a book, its sections as chapters (with a contents page), cut into pages at the real page size in the browser, and read by turning pages (arrow keys, the margins, or the buttons below). Esc closes the book; Esc again puts it back on the shelf. Phones get one page at a time; reduced-motion settings get the same book without the animations.
+
+Each book's text is a static JSON file (`/books/<slug>/content`), fetched when the book leaves the shelf. Every spine is still a link to `/books/<slug>`, a plain page with the whole review: that's what search engines, shared links and browsers without JavaScript get.
+
 ## Adding books
 
 Needs `../page-engine` built (`npm run build` there) and an AI Gateway key in its `.env` as `AI_GATEWAY_API_KEY`.

@@ -1,0 +1,28 @@
+{
+  "slug": "epictetus-short-works-george-long",
+  "repo": "epictetus_short-works_george-long",
+  "title": "Short Works",
+  "subtitle": null,
+  "author": "Epictetus",
+  "abstract": "A collection of Epictetus’s short works.",
+  "genres": [
+    "Philosophy"
+  ],
+  "subjects": [
+    "Ethics, Ancient",
+    "Conduct of life--Early works to 1800"
+  ],
+  "collections": [
+    "Encyclopædia Britannica’s Gateway to the Great Books"
+  ],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/epictetus/short-works/george-long",
+  "transcriptionSources": [
+    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236",
+    "https://archive.org/details/discoursesepicte00epiciala"
+  ],
+  "fetchedAt": "2026-12-05T15:45:13.891Z",
+  "openingFiles": [
+    "the-enchiridion.xhtml"
+  ]
+}

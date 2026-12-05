@@ -1,0 +1,27 @@
+{
+  "slug": "oscar-wilde-an-ideal-husband",
+  "repo": "oscar-wilde_an-ideal-husband",
+  "title": "An Ideal Husband",
+  "subtitle": null,
+  "author": "Oscar Wilde",
+  "abstract": "Over the course of twenty-four hours, a blackmail plot threatens to bring down a member of the British aristocracy.",
+  "genres": [
+    "Comedy",
+    "Drama"
+  ],
+  "subjects": [
+    "Comedies",
+    "London (England)--Drama"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/oscar-wilde/an-ideal-husband",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/885",
+    "https://archive.org/details/idealhusband00wildrich"
+  ],
+  "fetchedAt": "2026-12-05T15:45:27.025Z",
+  "openingFiles": [
+    "act-1.xhtml"
+  ]
+}

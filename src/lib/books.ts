@@ -13,7 +13,10 @@ export interface Book {
   subtitle: string | null;
   author: string;
   abstract: string | null;
+  /** What kind of book: Novel, Poetry, Play, Nonfiction, Short stories (from the genres and subjects) */
+  form: string;
   genres: string[];
+  subjects?: string[];
   collections: string[];
   url: string;
   openingFiles: string[];
@@ -37,6 +40,15 @@ function readReview(file: string): { body: string; sources: Book["sources"] } | 
   return { body: body.replace(/\n## Links and tools\n[\s\S]*?(?=\n## |\s*$)/, "").trim(), sources };
 }
 
+/** The kind of book, from Standard Ebooks' genres (Poetry, Drama, Nonfiction…) and library subjects. */
+function formOf(genres: string[], subjects: string[] = []): string {
+  if (genres.includes("Poetry")) return "Poetry";
+  if (genres.includes("Drama")) return "Play";
+  if (genres.includes("Nonfiction") || genres.includes("Philosophy")) return "Nonfiction";
+  if (subjects.some((s) => /short stories/i.test(s))) return "Short stories";
+  return "Novel";
+}
+
 const surname = (author: string) => author.split(" and ")[0].trim().split(/\s+/).at(-1) ?? author;
 
 function load(): Book[] {
@@ -45,9 +57,9 @@ function load(): Book[] {
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
     .map((f) => {
-      const meta = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Omit<Book, "review" | "sources">;
+      const meta = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Omit<Book, "review" | "sources" | "form">;
       const review = readReview(path.join(DIR, f.replace(/\.json$/, ".md")));
-      return { ...meta, review: review?.body ?? null, sources: review?.sources ?? [] };
+      return { ...meta, form: formOf(meta.genres, meta.subjects), review: review?.body ?? null, sources: review?.sources ?? [] };
     })
     .filter((b) => b.review)
     // Shelved by the author's surname, then title
@@ -91,8 +103,9 @@ export function bookLook(slug: string) {
   return {
     cloth,
     ink,
+    // Unsigned shifts: h is a uint32, and >> on one above 2^31 goes negative (books 10 px thick)
     height: 205 + (h % 7) * 9, // px
-    thickness: 38 + ((h >> 4) % 5) * 7, // px
-    bands: 1 + ((h >> 8) % 3),
+    thickness: 38 + ((h >>> 4) % 5) * 7, // px
+    bands: 1 + ((h >>> 8) % 3),
   };
 }

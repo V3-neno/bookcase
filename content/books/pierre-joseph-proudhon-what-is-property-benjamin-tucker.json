@@ -1,0 +1,27 @@
+{
+  "slug": "pierre-joseph-proudhon-what-is-property-benjamin-tucker",
+  "repo": "pierre-joseph-proudhon_what-is-property_benjamin-tucker",
+  "title": "What Is Property?",
+  "subtitle": "Or, An Inquiry Into the Principle of Right and of Government",
+  "author": "Pierre-Joseph Proudhon",
+  "abstract": "Proudhon outlines the anarchist economic theory of mutualism.",
+  "genres": [
+    "Philosophy"
+  ],
+  "subjects": [
+    "Economics",
+    "Property"
+  ],
+  "collections": [],
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/pierre-joseph-proudhon/what-is-property/benjamin-tucker",
+  "transcriptionSources": [
+    "https://en.wikisource.org/wiki/What_is_Property%3F",
+    "https://archive.org/details/what-is-property"
+  ],
+  "fetchedAt": "2026-12-05T15:45:23.744Z",
+  "openingFiles": [
+    "memoir-1.xhtml",
+    "chapter-1-1.xhtml"
+  ]
+}

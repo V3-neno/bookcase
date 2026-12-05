@@ -1,0 +1,5 @@
+# An Ideal Husband: the publisher's description
+
+Sir and Lady Chiltern are the picture of responsibility: he a member of the House of Commons, she a member of the Women’s Liberal Association. When Mrs. Cheveley arrives in London, she brings with her a letter that threatens to ruin Sir Chiltern forever—his whole life threatens to come crumbling down. The following twenty-four hours are filled with theft, blackmail, farce, and biting social commentary.
+
+*An Ideal Husband* was first performed in 1893 at the Haymarket Theatre, and it was immediately successful. On April 6th, the same day it transferred to the Criterion Theatre, [Oscar Wilde](https://standardebooks.org/ebooks/oscar-wilde) was arrested for gross indecency, and his name was removed from the play. Wilde revised the play for publication in 1899, taking steps to add written stage directions and character descriptions in order to make the work more accessible to the public. Today it’s Wilde’s second most popular play, after *[The Importance of Being Earnest](https://standardebooks.org/ebooks/oscar-wilde/the-importance-of-being-earnest)*.

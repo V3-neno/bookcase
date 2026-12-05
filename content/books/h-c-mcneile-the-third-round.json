@@ -1,0 +1,31 @@
+{
+  "slug": "h-c-mcneile-the-third-round",
+  "repo": "h-c-mcneile_the-third-round",
+  "title": "The Third Round",
+  "subtitle": null,
+  "author": "H. C. McNeile",
+  "abstract": "A fearless detective comes to the aid of a scientist who’s made the discovery of a lifetime.",
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "subjects": [
+    "Detective and mystery stories",
+    "English fiction--20th century",
+    "World War, 1914-1918--Veterans--Fiction",
+    "Drummond, Bulldog (Fictitious character)--Fiction"
+  ],
+  "collections": [
+    "Bulldog Drummond"
+  ],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/h-c-mcneile/the-third-round",
+  "transcriptionSources": [
+    "https://www.fadedpage.com/showbook.php?pid=20140332",
+    "https://archive.org/details/bwb_S0-CBT-585"
+  ],
+  "fetchedAt": "2026-12-05T15:45:12.472Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

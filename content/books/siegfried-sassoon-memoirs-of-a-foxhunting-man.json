@@ -1,0 +1,30 @@
+{
+  "slug": "siegfried-sassoon-memoirs-of-a-foxhunting-man",
+  "repo": "siegfried-sassoon_memoirs-of-a-foxhunting-man",
+  "title": "Memoirs of a Foxhunting Man",
+  "subtitle": null,
+  "author": "Siegfried Sassoon",
+  "abstract": "A young boy comes of age in the idyllic English countryside just before the Great War tears Europe apart.",
+  "genres": [
+    "Autobiography",
+    "Fiction"
+  ],
+  "subjects": [
+    "Fox hunting--Fiction (LCSH)"
+  ],
+  "collections": [
+    "Memoirs of George Sherston",
+    "James Tait Black Memorial Fiction Prize Winners",
+    "Hawthornden Prize Winners"
+  ],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/siegfried-sassoon/memoirs-of-a-foxhunting-man",
+  "transcriptionSources": [
+    "https://www.fadedpage.com/showbook.php?pid=20200205",
+    "https://archive.org/details/memoirsoffoxhunt0000sieg_u4c6"
+  ],
+  "fetchedAt": "2026-12-05T15:45:21.771Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

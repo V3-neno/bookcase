@@ -1,0 +1,28 @@
+{
+  "slug": "george-macdonald-the-portent",
+  "repo": "george-macdonald_the-portent",
+  "title": "The Portent",
+  "subtitle": "A Story of the Inner Vision of the Highlanders, Commonly Called “The Second Sight”",
+  "author": "George MacDonald",
+  "abstract": "A young Scottish tutor, gifted with a supernatural sense, discovers a haunting connection to a somnambulant noblewoman while residing at a remote English estate.",
+  "genres": [
+    "Fantasy",
+    "Horror",
+    "Mystery"
+  ],
+  "subjects": [
+    "Short stories",
+    "Highlands (Scotland)--Fiction"
+  ],
+  "collections": [],
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/george-macdonald/the-portent",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/8913",
+    "https://archive.org/details/portentmac00macduoft"
+  ],
+  "fetchedAt": "2026-12-05T15:45:20.468Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}
