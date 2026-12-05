@@ -374,16 +374,22 @@ export function Reader({
   return (
     <div className="reader-wrap">
       <div
-        className={`reader${spread ? " is-spread" : " is-single"}${open ? " is-open" : ""}`}
+        className={`reader${spread ? " is-spread" : " is-single"}${open ? " is-open" : ""}${view > 0 || flip ? " has-left" : ""}`}
         style={{ "--w": `${w}px`, "--h": `${h}px`, "--cloth": cloth, "--ink": ink } as CSSProperties}
-        onTransitionEnd={(e) => {
-          if (e.propertyName === "transform" && e.target === e.currentTarget && closing && !open) onClosed();
-        }}
       >
+        <div className="r-board" aria-hidden />
         <div className="r-block" aria-hidden />
+        <div className="r-block-left" aria-hidden />
         {/* The open cover lies in the same plane as the left pages: it comes first, so the pages
-            are drawn over it (the endpaper only shows where there is no left page) */}
-        <div className="r-cover" aria-hidden={open}>
+            are drawn over it (the endpaper only shows where there is no left page). Closing ends
+            when the cover is shut: the cover always moves, the book itself doesn't on a phone. */}
+        <div
+          className="r-cover"
+          aria-hidden={open}
+          onTransitionEnd={(e) => {
+            if (e.propertyName === "transform" && e.target === e.currentTarget && closing && !open) onClosed();
+          }}
+        >
           <div className="r-cover-front fb-front" style={{ cursor: "default" }}>
             <CoverFace book={book} action="Opening…" />
           </div>
