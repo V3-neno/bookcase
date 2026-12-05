@@ -1,0 +1,26 @@
+{
+  "slug": "robert-w-service-songs-of-a-sourdough",
+  "repo": "robert-w-service_songs-of-a-sourdough",
+  "title": "Songs of a Sourdough",
+  "subtitle": null,
+  "author": "Robert W. Service",
+  "abstract": "A collection of poems about the Klondike Gold Rush.",
+  "genres": [
+    "Poetry"
+  ],
+  "subjects": [
+    "Yukon River Valley (Yukon and Alaska)--Poetry"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-CA",
+  "url": "https://standardebooks.org/ebooks/robert-w-service/songs-of-a-sourdough",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/25546",
+    "https://archive.org/details/songsofsourdoug00serv"
+  ],
+  "fetchedAt": "2026-12-05T16:53:07.715Z",
+  "openingFiles": [
+    "poetry.xhtml"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "leonid-andreyev-short-fiction-various-translators",
+  "repo": "leonid-andreyev_short-fiction_various-translators",
+  "title": "Short Fiction",
+  "subtitle": null,
+  "author": "Leonid Andreyev",
+  "abstract": "A collection of Leonid Andreyev’s translated short stories, ordered by date of publication.",
+  "genres": [
+    "Fiction",
+    "Shorts"
+  ],
+  "subjects": [
+    "Short stories, Russian--Translations into English",
+    "Russian fiction--Translations into English",
+    "Andreyev, Leonid, 1871-1919--Translations into English"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/leonid-andreyev/short-fiction/various-translators",
+  "transcriptionSources": [
+    "https://archive.org/details/redlaughfragment00andr",
+    "https://www.gutenberg.org/ebooks/6722",
+    "https://archive.org/details/cu31924026685812",
+    "https://archive.org/details/adilemmaastorym00andrgoog",
+    "https://archive.org/details/silenceotherstor00andruoft",
+    "https://www.gutenberg.org/ebooks/5779",
+    "https://archive.org/details/cu31924026685085",
+    "https://www.gutenberg.org/ebooks/49598",
+    "https://archive.org/details/littleangelother00andr",
+    "https://catalog.hathitrust.org/Record/007908346",
+    "https://archive.org/details/confessionsoflit00andr",
+    "https://www.gutenberg.org/ebooks/49595",
+    "https://archive.org/details/kingloseshishead00andrrich",
+    "https://archive.org/details/hisexcellencygov00andruoft",
+    "https://www.gutenberg.org/ebooks/49594",
+    "https://archive.org/details/thedark00andr",
+    "https://catalog.hathitrust.org/Record/006791014"
+  ],
+  "fetchedAt": "2026-12-05T16:53:01.742Z",
+  "openingFiles": [
+    "bargamot-and-garaska.xhtml"
+  ]
+}

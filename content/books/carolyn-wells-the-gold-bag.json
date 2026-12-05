@@ -1,0 +1,33 @@
+{
+  "slug": "carolyn-wells-the-gold-bag",
+  "repo": "carolyn-wells_the-gold-bag",
+  "title": "The Gold Bag",
+  "subtitle": null,
+  "author": "Carolyn Wells",
+  "abstract": "A detective investigates the death of a wealthy man found murdered in his own home.",
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "subjects": [
+    "Detective and mystery stories",
+    "Stone, Fleming (Fictitious character)--Fiction"
+  ],
+  "collections": [
+    "Fleming Stone"
+  ],
+  "series": {
+    "name": "Fleming Stone",
+    "position": 2
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/carolyn-wells/the-gold-bag",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/2883",
+    "https://archive.org/details/goldbag00well"
+  ],
+  "fetchedAt": "2026-12-05T16:52:36.017Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

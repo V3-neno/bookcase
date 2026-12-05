@@ -1,0 +1,5 @@
+# The Chessmen of Mars: the publisher's description
+
+*The Chessmen of Mars*, the fifth installment in the [Martian series](https://standardebooks.org/collections/martian), was originally serialized in six parts in *Argosy All-Story Weekly* before being published as a novel in 1922. It introduces Tara, Princess of Helium, the headstrong daughter of John Carter, the Warlord of Mars. Just like the rest of the novels in the series, this one is packed with imaginative characters and locations. In true Barsoomian fashion, [Burroughs](https://standardebooks.org/ebooks/edgar-rice-burroughs) regales us with an action-packed adventure: planet-shaking storms, daring swordfights, horrific dungeons, complex alien cultures, and wild escapes. While the story may be considered a standard pulp adventure, it also introduces a bit of philosophy by exploring the connection between the mind and the body.
+
+Of special note is Jetan, or Martian chess, which holds a central place in the storyline. Burroughs includes an appendix so that interested readers may play the game themselves.

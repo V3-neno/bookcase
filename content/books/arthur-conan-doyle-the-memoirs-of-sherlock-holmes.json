@@ -1,0 +1,40 @@
+{
+  "slug": "arthur-conan-doyle-the-memoirs-of-sherlock-holmes",
+  "repo": "arthur-conan-doyle_the-memoirs-of-sherlock-holmes",
+  "title": "The Memoirs of Sherlock Holmes",
+  "subtitle": null,
+  "author": "Arthur Conan Doyle",
+  "abstract": "The world’s first consulting detective and his companion investigate further crimes and mysteries, culminating in a life-or-death struggle with an evil nemesis.",
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories, English"
+  ],
+  "collections": [
+    "Sherlock Holmes",
+    "The Telegraph’s Greatest Villains in Literature",
+    "Haycraft-Queen Cornerstones",
+    "The Crime Writers’ Association Top 100 Crime Novels of All Time",
+    "Mystery Writers of America Top 100 Mysteries of All Time"
+  ],
+  "series": {
+    "name": "Sherlock Holmes",
+    "position": 4
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/834",
+    "https://catalog.hathitrust.org/Record/000642318",
+    "https://archive.org/details/memoirsofsherloc00doylrich"
+  ],
+  "fetchedAt": "2026-12-05T16:53:20.943Z",
+  "openingFiles": [
+    "silver-blaze.xhtml"
+  ]
+}

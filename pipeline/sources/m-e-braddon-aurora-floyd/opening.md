@@ -1,0 +1,21 @@
+# The opening of Aurora Floyd
+
+## I
+
+How a Rich Banker Married an Actress
+
+Faint streaks of crimson glimmer here and there amidst the rich darkness of the Kentish woods. Autumn’s red finger has been lightly laid upon the foliage⁠—sparingly, as the artist puts the brighter tints into his picture: but the grandeur of an August sunset blazes upon the peaceful landscape, and lights all into glory.
+
+The encircling woods and wide lawn-like meadows, the still ponds of limpid water, the trim hedges, and the smooth winding roads; undulating hilltops, melting into the purple distance; labouring men’s cottages gleaming white from the surrounding foliage; solitary roadside inns with brown thatched roofs and moss-grown stacks of lopsided chimneys; noble mansions hiding behind ancestral oaks; tiny Gothic edifices; Swiss and rustic lodges; pillared gates surmounted by escutcheons hewn in stone, and festooned with green wreaths of clustering ivy; village churches and prim schoolhouses: every object in the fair English prospect is steeped in a luminous haze, as the twilight shadows steal slowly upward from the dim recesses of shady woodland and winding lane, and every outline of the landscape darkens against the deepening crimson of the sky.
+
+Upon the broad façade of a mighty redbrick mansion, built in the favourite style of the early Georgian era, the sinking sun lingers long, making gorgeous illumination. The long rows of narrow windows are all aflame with the red light, and an honest homeward-tramping villager pauses once or twice in the roadway to glance across the smooth width of dewy lawn and tranquil lake, half fearful that there must be something more than natural in the glitter of those windows, and that maybe Maister Floyd’s house is afire.
+
+The stately redbrick mansion belongs to Maister Floyd, as he is called in the honest patois of the Kentish rustics; to Archibald Martin Floyd, of the great banking-house of Floyd, Floyd, and Floyd, Lombard Street, City.
+
+The Kentish rustics know very little of this City banking-house, for Archibald Martin, the senior partner, has long retired from any active share in the business, which is carried on entirely by his nephews, Andrew and Alexander Floyd, both steady, middle-aged men, with families and country houses; both owing their fortune to the rich uncle, who had found places in his countinghouse for them some thirty years before, when they were tall, rawboned, sandy-haired, red-complexioned Scottish youths, fresh from some unpronounceable village north of Aberdeen.
+
+The young gentlemen signed their names McFloyd when they first entered their uncle’s countinghouse; but they very soon followed that wise relative’s example, and dropped the formidable prefix. “We’ve nae need to tell these sootherran bodies that we’re Scotche,” Alick remarked to his brother, as he wrote his name for the first time A. Floyd, all short.
+
+The Scottish banking-house had thriven wonderfully in the hospitable English capital. Unprecedented success had waited upon every enterprise undertaken by the old-established and respected firm of Floyd, Floyd, and Floyd. It had been Floyd, Floyd, and Floyd for upwards of a century; for as one member of the house dropped off some greener branch shot out from the old tree; and there had never yet been any need to alter the treble repetition of the well-known name upon the brass plates that adorned the swinging mahogany doors of the banking-house. To this brass plate Archibald Martin Floyd pointed when, some thirty years before the August evening of which I write, he took his rawboned nephews for the first time across the threshold of his house of business.
+
+“See there, boys,” he said; “look at the three names upon that brass plate. Your uncle George is over fifty, and a bachelor⁠—that’s the first name; our first cousin, Stephen Floyd, of Calcutta, is going to sell out of the business before long⁠—that’s the second name; the third is mine, and I’m thirty-seven years of age, remember, boys, and not likely to make a fool of myself by marrying. Your names will be wanted by-and-by to fill the blanks; see that you keep them bright in the meantime; for let so much as one speck rest upon them, and they’ll never be fit for that brass plate.”

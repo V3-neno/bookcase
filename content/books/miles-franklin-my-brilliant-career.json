@@ -1,0 +1,29 @@
+{
+  "slug": "miles-franklin-my-brilliant-career",
+  "repo": "miles-franklin_my-brilliant-career",
+  "title": "My Brilliant Career",
+  "subtitle": null,
+  "author": "Miles Franklin",
+  "abstract": "A young woman struggles against the intellectual confines of her rural Australian life in the late 19th Century.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Autobiographical fiction",
+    "Australia--Fiction",
+    "Young women--Fiction",
+    "Bildungsromans"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/miles-franklin/my-brilliant-career",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/11620",
+    "https://books.google.com/books?id=A1s5AQAAIAAJ"
+  ],
+  "fetchedAt": "2026-12-05T16:52:37.352Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

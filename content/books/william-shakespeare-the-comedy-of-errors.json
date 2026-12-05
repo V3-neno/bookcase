@@ -1,0 +1,33 @@
+{
+  "slug": "william-shakespeare-the-comedy-of-errors",
+  "repo": "william-shakespeare_the-comedy-of-errors",
+  "title": "The Comedy of Errors",
+  "subtitle": null,
+  "author": "William Shakespeare",
+  "abstract": "Two sets of identical twins are mistaken for their lost siblings.",
+  "genres": [
+    "Drama"
+  ],
+  "subjects": [
+    "Comedies",
+    "Shipwreck victims--Drama",
+    "Mistaken identity--Drama",
+    "Brothers--Drama",
+    "Greece--Drama",
+    "Twins--Drama"
+  ],
+  "collections": [
+    "Encyclopædia Britannica’s Great Books of the Western World"
+  ],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/william-shakespeare/the-comedy-of-errors",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/1504",
+    "https://catalog.hathitrust.org/Record/004135080"
+  ],
+  "fetchedAt": "2026-12-05T16:52:59.809Z",
+  "openingFiles": [
+    "act-1.xhtml"
+  ]
+}

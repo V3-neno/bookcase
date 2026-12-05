@@ -1,0 +1,31 @@
+{
+  "slug": "arthur-conan-doyle-the-maracot-deep",
+  "repo": "arthur-conan-doyle_the-maracot-deep",
+  "title": "The Maracot Deep",
+  "subtitle": null,
+  "author": "Arthur Conan Doyle",
+  "abstract": "A scientific expedition stumbles upon the remnants of Atlantis.",
+  "genres": [
+    "Adventure",
+    "Science Fiction"
+  ],
+  "subjects": [
+    "Science fiction",
+    "Submarines (Ships)--Fiction",
+    "Sea stories",
+    "Adventure stories",
+    "Underwater exploration--Fiction"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-maracot-deep",
+  "transcriptionSources": [
+    "https://www.gutenberg.net.au/ebooks06/0603271h.html",
+    "https://www.google.com/books/edition/The_Maracot_Deep/IfY0AAAAMAAJ"
+  ],
+  "fetchedAt": "2026-12-05T16:53:11.866Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

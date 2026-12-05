@@ -1,0 +1,31 @@
+{
+  "id": "george-eliot-silas-marner",
+  "title": "Silas Marner by George Eliot",
+  "topic": "Book review",
+  "audience": "Readers deciding whether to read this book: what it is, its background, what the opening is like, and what kind of reader it suits, as far as the sources say.",
+  "language": "en",
+  "brief": "A book page in four parts, each its own section:\n1. What the book is: author, form (novel, poems, play, essay…), genre, and its premise in a few sentences.\n2. Background: when and how it came to be written and published, how it was received, and its place on reading lists.\n3. What reading it is like: the voice, style and mood of the opening, with one or two short quotations. Do not retell the opening scene by scene.\n4. Who it suits: the kind of reader the sources suggest it is for, and where to read it free.\nNo spoilers beyond the premise.",
+  "sources": [
+    {
+      "file": "../sources/george-eliot-silas-marner/description.md",
+      "title": "Silas Marner: the publisher's description",
+      "url": "https://standardebooks.org/ebooks/george-eliot/silas-marner"
+    },
+    {
+      "file": "../sources/george-eliot-silas-marner/details.md",
+      "title": "Book details"
+    },
+    {
+      "file": "../sources/george-eliot-silas-marner/opening.md",
+      "title": "The opening of Silas Marner (public domain text)"
+    }
+  ],
+  "models": {
+    "default": "anthropic/claude-haiku-5-5",
+    "check": "anthropic/claude-sonnet-5-5",
+    "coverage": "anthropic/claude-sonnet-5-5"
+  },
+  "limits": {
+    "restoreLinks": "none"
+  }
+}

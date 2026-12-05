@@ -1,0 +1,32 @@
+{
+  "slug": "edgar-wallace-the-just-men-of-cordova",
+  "repo": "edgar-wallace_the-just-men-of-cordova",
+  "title": "The Just Men of Cordova",
+  "subtitle": null,
+  "author": "Edgar Wallace",
+  "abstract": "The Four Just Men travel to Spain to bring justice to criminals operating in aristocratic high finance.",
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "subjects": [
+    "Detective and mystery stories, English"
+  ],
+  "collections": [
+    "The Four Just Men"
+  ],
+  "series": {
+    "name": "The Four Just Men",
+    "position": 3
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/edgar-wallace/the-just-men-of-cordova",
+  "transcriptionSources": [
+    "https://www.gutenberg.net.au/ebooks08/0800311h.html",
+    "https://www.google.com/books/edition/The_Just_Men_of_Cordova/_cMTAAAAQAAJ"
+  ],
+  "fetchedAt": "2026-12-05T16:53:09.118Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

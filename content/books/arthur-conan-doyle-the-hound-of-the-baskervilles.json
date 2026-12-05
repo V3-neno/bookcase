@@ -1,0 +1,41 @@
+{
+  "slug": "arthur-conan-doyle-the-hound-of-the-baskervilles",
+  "repo": "arthur-conan-doyle_the-hound-of-the-baskervilles",
+  "title": "The Hound of the Baskervilles",
+  "subtitle": null,
+  "author": "Arthur Conan Doyle",
+  "abstract": "A famous detective investigates a mysterious and apparently supernatural threat to the heir of a wealthy Dartmoor estate.",
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Dogs--Fiction",
+    "Detective and mystery stories",
+    "Blessing and cursing--Fiction",
+    "Dartmoor (England)--Fiction"
+  ],
+  "collections": [
+    "Sherlock Holmes",
+    "Le Monde’s 100 Books of the Century",
+    "Haycraft-Queen Cornerstones",
+    "Mystery Writers of America Top 100 Mysteries of All Time",
+    "The Crime Writers’ Association Top 100 Crime Novels of All Time"
+  ],
+  "series": {
+    "name": "Sherlock Holmes",
+    "position": 5
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/2852",
+    "https://archive.org/details/houndofbaskervil00doyluoft"
+  ],
+  "fetchedAt": "2026-12-05T16:53:22.298Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

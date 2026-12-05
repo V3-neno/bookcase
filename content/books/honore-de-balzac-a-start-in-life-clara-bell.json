@@ -1,0 +1,33 @@
+{
+  "slug": "honore-de-balzac-a-start-in-life-clara-bell",
+  "repo": "honore-de-balzac_a-start-in-life_clara-bell",
+  "title": "A Start in Life",
+  "subtitle": null,
+  "author": "Honoré de Balzac",
+  "abstract": "A young man ventures out on his own and suffers the consequences of his pride and impulsiveness.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "France--Social life and customs--19th century--Fiction",
+    "Historical fiction, French",
+    "French fiction--Translations into English"
+  ],
+  "collections": [
+    "The Human Comedy",
+    "The Human Comedy: Scenes from Private Life"
+  ],
+  "series": {
+    "name": "The Human Comedy",
+    "position": null
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/honore-de-balzac/a-start-in-life/clara-bell",
+  "transcriptionSources": [
+    "https://archive.org/details/worksofhonorde11balzuoft"
+  ],
+  "fetchedAt": "2026-12-05T16:52:50.713Z",
+  "openingFiles": [
+    "a-start-in-life.xhtml"
+  ]
+}

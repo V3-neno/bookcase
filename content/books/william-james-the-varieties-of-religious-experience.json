@@ -1,0 +1,33 @@
+{
+  "slug": "william-james-the-varieties-of-religious-experience",
+  "repo": "william-james_the-varieties-of-religious-experience",
+  "title": "The Varieties of Religious Experience",
+  "subtitle": "A Study in Human Nature",
+  "author": "William James",
+  "abstract": "A philospher and psychologist surveys direct religious experiences, including healthy-mindedness, saintliness, conversion and mysticism.",
+  "genres": [
+    "Nonfiction",
+    "Spirituality"
+  ],
+  "subjects": [
+    "Religion",
+    "Psychology, Religious",
+    "Philosophy and religion",
+    "Conversion",
+    "Experience (Religion)"
+  ],
+  "collections": [
+    "Modern Library’s 100 Best Nonfiction"
+  ],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/william-james/the-varieties-of-religious-experience",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/621",
+    "https://archive.org/details/in.ernet.dli.2015.205091"
+  ],
+  "fetchedAt": "2026-12-05T16:53:05.707Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

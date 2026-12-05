@@ -1,0 +1,38 @@
+{
+  "slug": "arthur-conan-doyle-the-adventures-of-sherlock-holmes",
+  "repo": "arthur-conan-doyle_the-adventures-of-sherlock-holmes",
+  "title": "The Adventures of Sherlock Holmes",
+  "subtitle": null,
+  "author": "Arthur Conan Doyle",
+  "abstract": "The world’s first consulting detective investigates a variety of intriguing cases in the first Holmes short story collection.",
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories, English"
+  ],
+  "collections": [
+    "Sherlock Holmes",
+    "Haycraft-Queen Cornerstones",
+    "The Crime Writers’ Association Top 100 Crime Novels of All Time",
+    "Mystery Writers of America Top 100 Mysteries of All Time"
+  ],
+  "series": {
+    "name": "Sherlock Holmes",
+    "position": 3
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/1661",
+    "https://archive.org/details/adventuresofsher001892doyl"
+  ],
+  "fetchedAt": "2026-12-05T16:53:19.620Z",
+  "openingFiles": [
+    "a-scandal-in-bohemia.xhtml"
+  ]
+}

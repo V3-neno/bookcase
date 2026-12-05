@@ -1,0 +1,33 @@
+{
+  "slug": "john-g-neihardt-a-cycle-of-the-west",
+  "repo": "john-g-neihardt_a-cycle-of-the-west",
+  "title": "A Cycle of the West",
+  "subtitle": null,
+  "author": "John G. Neihardt",
+  "abstract": "A series of epic poems that recounts the history, legends, and mythology of the American West.",
+  "genres": [
+    "Poetry"
+  ],
+  "subjects": [
+    "Frontier and pioneer life--Poetry",
+    "Fur trade--West (U.S.)--History--Poetry",
+    "West (U.S.)--History--Poetry",
+    "Glass, Hugh, approximately 1780-approximately 1833--Poetry",
+    "Indians of North America--Wars--Poetry"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/john-g-neihardt/a-cycle-of-the-west",
+  "transcriptionSources": [
+    "https://archive.org/details/songthree00neihrich",
+    "https://catalog.hathitrust.org/Record/000673224",
+    "https://www.gutenberg.org/ebooks/53667",
+    "https://archive.org/details/songofhughglass00neih",
+    "https://archive.org/details/bp_574832"
+  ],
+  "fetchedAt": "2026-12-05T16:52:34.584Z",
+  "openingFiles": [
+    "the-song-of-three-friends.xhtml"
+  ]
+}

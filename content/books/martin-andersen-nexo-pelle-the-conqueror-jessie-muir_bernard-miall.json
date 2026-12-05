@@ -1,0 +1,33 @@
+{
+  "slug": "martin-andersen-nexo-pelle-the-conqueror-jessie-muir_bernard-miall",
+  "repo": "martin-andersen-nexo_pelle-the-conqueror_jessie-muir_bernard-miall",
+  "title": "Pelle the Conqueror",
+  "subtitle": null,
+  "author": "Martin Andersen Nexø",
+  "abstract": "As a poor boy grows up to be a man, he becomes determined to solve the plight of his fellow men.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Fathers and sons--Fiction",
+    "Immigrants--Denmark--Fiction"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/martin-andersen-nexo/pelle-the-conqueror/jessie-muir_bernard-miall",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/7791",
+    "https://www.gutenberg.org/ebooks/7792",
+    "https://www.gutenberg.org/ebooks/7793",
+    "https://www.gutenberg.org/ebooks/7794",
+    "https://archive.org/details/in.ernet.dli.2015.40883",
+    "https://archive.org/details/cu31924026295414",
+    "https://archive.org/details/pelleconqueror00muirgoog"
+  ],
+  "fetchedAt": "2026-12-05T16:52:30.496Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1-1.xhtml"
+  ]
+}

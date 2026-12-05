@@ -1,0 +1,3 @@
+# Agamemnon: the publisher's description
+
+[Aeschylus’](https://standardebooks.org/ebooks/aeschylus) *Agamemnon* opens with a watchman anxiously awaiting King Agamemnon’s return from the Trojan War. As Agamemnon arrives home in triumph, he is greeted by his wife, Clytemnestra, who feigns loyalty but harbors a deadly secret: she has plotted his murder in revenge for the sacrifice of their daughter, Iphigenia, which Agamemnon made to secure favorable winds for the Greek fleet. Clytemnestra’s manipulation and cunning are revealed as the plot unfolds, and the play ends with the ominous foreshadowing of further retribution, setting the stage for the tragedies to come in the rest of the [Oresteia](https://standardebooks.org/collections/the-oresteia).

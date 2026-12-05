@@ -1,0 +1,33 @@
+{
+  "slug": "anthony-trollope-framley-parsonage",
+  "repo": "anthony-trollope_framley-parsonage",
+  "title": "Framley Parsonage",
+  "subtitle": null,
+  "author": "Anthony Trollope",
+  "abstract": "A young vicar with an aristocratic patron foolishly becomes mired in debt.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Domestic fiction",
+    "Clergy--Fiction",
+    "Barsetshire (England: Imaginary place)--Fiction"
+  ],
+  "collections": [
+    "Chronicles of Barsetshire"
+  ],
+  "series": {
+    "name": "Chronicles of Barsetshire",
+    "position": 4
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/anthony-trollope/framley-parsonage",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/2860",
+    "https://books.google.com/books?id=NoaN-AtgiIUC"
+  ],
+  "fetchedAt": "2026-12-05T16:53:36.870Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

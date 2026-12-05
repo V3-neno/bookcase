@@ -1,0 +1,35 @@
+{
+  "slug": "anthony-trollope-the-warden",
+  "repo": "anthony-trollope_the-warden",
+  "title": "The Warden",
+  "subtitle": null,
+  "author": "Anthony Trollope",
+  "abstract": "In a cathedral town in England, a minor cleric becomes involved in a dispute about the wardenship of a hospital for superannuated wool-carders, and suffers pangs of conscience.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Satire",
+    "Domestic fiction",
+    "Clergy--Fiction",
+    "Barsetshire (England: Imaginary place)--Fiction",
+    "Almshouses--Fiction"
+  ],
+  "collections": [
+    "Chronicles of Barsetshire"
+  ],
+  "series": {
+    "name": "Chronicles of Barsetshire",
+    "position": 1
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/anthony-trollope/the-warden",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/619",
+    "https://archive.org/details/warden01trolgoog"
+  ],
+  "fetchedAt": "2026-12-05T16:53:32.841Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

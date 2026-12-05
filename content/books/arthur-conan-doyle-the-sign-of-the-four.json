@@ -1,0 +1,38 @@
+{
+  "slug": "arthur-conan-doyle-the-sign-of-the-four",
+  "repo": "arthur-conan-doyle_the-sign-of-the-four",
+  "title": "The Sign of the Four",
+  "subtitle": null,
+  "author": "Arthur Conan Doyle",
+  "abstract": "An analytical detective is consulted by a young woman who has received a strange communication regarding her long-missing father and a mysterious treasure.",
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories"
+  ],
+  "collections": [
+    "Sherlock Holmes",
+    "The Guardian’s Best 100 Novels in English (2015)",
+    "Haycraft-Queen Cornerstones",
+    "Mystery Writers of America Top 100 Mysteries of All Time"
+  ],
+  "series": {
+    "name": "Sherlock Holmes",
+    "position": 2
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-sign-of-the-four",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/2097",
+    "https://catalog.hathitrust.org/Record/011682636",
+    "https://archive.org/details/cu31924013342740"
+  ],
+  "fetchedAt": "2026-12-05T16:53:18.280Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

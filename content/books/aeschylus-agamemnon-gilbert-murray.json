@@ -1,0 +1,29 @@
+{
+  "slug": "aeschylus-agamemnon-gilbert-murray",
+  "repo": "aeschylus_agamemnon_gilbert-murray",
+  "title": "Agamemnon",
+  "subtitle": null,
+  "author": "Aeschylus",
+  "abstract": "The titular Greek king returns home from the Trojan war to be greeted by his scheming wife, who plots vengeance.",
+  "genres": [
+    "Drama"
+  ],
+  "subjects": [
+    "Agamemnon, King of Mycenae (Mythological character)--Drama"
+  ],
+  "collections": [
+    "The Oresteia",
+    "Encyclopædia Britannica’s Great Books of the Western World"
+  ],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/aeschylus/agamemnon/gilbert-murray",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/14417",
+    "https://catalog.hathitrust.org/Record/001181624"
+  ],
+  "fetchedAt": "2026-12-05T16:52:40.034Z",
+  "openingFiles": [
+    "agamemnon.xhtml"
+  ]
+}

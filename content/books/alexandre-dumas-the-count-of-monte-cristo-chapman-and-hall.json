@@ -1,0 +1,35 @@
+{
+  "slug": "alexandre-dumas-the-count-of-monte-cristo-chapman-and-hall",
+  "repo": "alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall",
+  "title": "The Count of Monte Cristo",
+  "subtitle": null,
+  "author": "Alexandre Dumas",
+  "abstract": "A man seeks revenge for having been falsely imprisoned years earlier.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Historical fiction",
+    "Revenge--Fiction",
+    "Adventure stories",
+    "Prisoners--Fiction",
+    "France--History--19th century--Fiction",
+    "Pirates--Fiction",
+    "Dantès, Edmond (Fictitious character)--Fiction"
+  ],
+  "collections": [
+    "The Guardian’s 100 Greatest Novels of All Time (2003)"
+  ],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/alexandre-dumas/the-count-of-monte-cristo/chapman-and-hall",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/1184",
+    "https://books.google.com/books?id=dWlKAAAAYAAJ",
+    "https://books.google.com/books?id=yGlKAAAAYAAJ"
+  ],
+  "fetchedAt": "2026-12-05T16:52:33.196Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

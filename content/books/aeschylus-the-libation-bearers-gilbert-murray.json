@@ -1,0 +1,30 @@
+{
+  "slug": "aeschylus-the-libation-bearers-gilbert-murray",
+  "repo": "aeschylus_the-libation-bearers_gilbert-murray",
+  "title": "The Libation Bearers",
+  "subtitle": null,
+  "author": "Aeschylus",
+  "abstract": "A man is ordered by a god to avenge his father’s murder by killing his mother and her lover.",
+  "genres": [
+    "Drama"
+  ],
+  "subjects": [
+    "Orestes, King of Argos (Mythological character)--Drama",
+    "Electra (Greek mythological figure)--Drama"
+  ],
+  "collections": [
+    "The Oresteia",
+    "Encyclopædia Britannica’s Great Books of the Western World"
+  ],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/aeschylus/the-libation-bearers/gilbert-murray",
+  "transcriptionSources": [
+    "https://www.fadedpage.com/showbook.php?pid=20120840",
+    "https://archive.org/details/chophoroelibat03aescuoft"
+  ],
+  "fetchedAt": "2026-12-05T16:52:21.288Z",
+  "openingFiles": [
+    "the-libation-bearers.xhtml"
+  ]
+}

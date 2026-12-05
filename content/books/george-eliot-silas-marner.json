@@ -1,0 +1,32 @@
+{
+  "slug": "george-eliot-silas-marner",
+  "repo": "george-eliot_silas-marner",
+  "title": "Silas Marner",
+  "subtitle": "The Weaver of Raveloe",
+  "author": "George Eliot",
+  "abstract": "A miserly weaver’s isolated life is transformed by the theft of his precious money and the sudden appearance of an abandoned infant, whom he adopts and raises.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "England--Fiction",
+    "Domestic fiction",
+    "Fathers and daughters--Fiction",
+    "Adopted children--Fiction",
+    "Foundlings--Fiction",
+    "Weavers--Fiction"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/george-eliot/silas-marner",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/550",
+    "https://archive.org/details/silasmarnerweave00eliorich"
+  ],
+  "fetchedAt": "2026-12-05T16:52:44.655Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1.xhtml"
+  ]
+}

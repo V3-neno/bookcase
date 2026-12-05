@@ -1,0 +1,34 @@
+{
+  "slug": "edgar-rice-burroughs-the-mucker",
+  "repo": "edgar-rice-burroughs_the-mucker",
+  "title": "The Mucker",
+  "subtitle": null,
+  "author": "Edgar Rice Burroughs",
+  "abstract": "A street tough undergoes a transformation as he navigates the dangerous worlds of Chicago’s slums, a South Pacific island, and the wilds of Mexico.",
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "subjects": [
+    "Adventure stories",
+    "American fiction--20th century"
+  ],
+  "collections": [
+    "Mucker"
+  ],
+  "series": {
+    "name": "Mucker",
+    "position": 1
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-mucker",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/331",
+    "https://archive.org/details/muckerbyedgarric0000unse"
+  ],
+  "fetchedAt": "2026-12-05T16:52:25.259Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1-1.xhtml"
+  ]
+}

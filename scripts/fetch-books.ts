@@ -86,10 +86,26 @@ interface BookMeta {
   genres: string[];
   subjects: string[];
   collections: string[];
+  /** The series it belongs to, and its place in it (Standard Ebooks' collection-type "series") */
+  series: { name: string; position: number | null } | null;
   language: string;
   url: string;
   transcriptionSources: string[];
   fetchedAt: string;
+}
+
+/** Numbered sets that are really a series of novels (Standard Ebooks types them "set", like reading lists) */
+const SERIES_SETS = new Set(["Chronicles of Barsetshire", "Palliser Novels"]);
+
+function seriesOf($: cheerio.CheerioAPI): BookMeta["series"] {
+  for (const el of $('meta[property="belongs-to-collection"]').toArray()) {
+    const id = $(el).attr("id");
+    const type = id ? $(`meta[property="collection-type"][refines="#${id}"]`).text().trim() : "";
+    if (!id || (type !== "series" && !SERIES_SETS.has($(el).text().trim()))) continue;
+    const position = Number($(`meta[property="group-position"][refines="#${id}"]`).text().trim());
+    return { name: $(el).text().trim(), position: Number.isFinite(position) && position > 0 ? position : null };
+  }
+  return null;
 }
 
 function readOpf(xml: string, repo: string): { meta: BookMeta; descriptionHtml: string; spine: string[] } {
@@ -108,6 +124,7 @@ function readOpf(xml: string, repo: string): { meta: BookMeta; descriptionHtml: 
     genres: $('meta[property="schema:genre"]').map((_, el) => $(el).text().trim()).get(),
     subjects: $("dc\\:subject").map((_, el) => $(el).text().trim()).get(),
     collections: $('meta[property="belongs-to-collection"]').map((_, el) => $(el).text().trim()).get(),
+    series: seriesOf($),
     language: text("dc\\:language") || "en",
     url,
     transcriptionSources: $("dc\\:source").map((_, el) => $(el).text().trim()).get(),
@@ -151,7 +168,8 @@ function detailsMarkdown(m: BookMeta, openingFiles: string[]): string {
     `- Title: ${m.title}${m.subtitle ? ` (${m.subtitle})` : ""}`,
     `- Author: ${m.author}`,
     m.genres.length ? `- Genre: ${m.genres.join(", ")}` : "",
-    m.collections.length ? `- Appears on these lists: ${m.collections.join("; ")}` : "",
+    m.series ? `- Series: ${m.series.name}${m.series.position ? `, book ${m.series.position}` : ""}` : "",
+    m.collections.length ? `- Appears on these lists: ${m.collections.filter((c) => c !== m.series?.name).join("; ")}` : "",
     m.abstract ? `- In one sentence: ${m.abstract}` : "",
     `- The text is in the public domain and free to read at Standard Ebooks: ${m.url}`,
     `- The opening of the book quoted in these sources: ${openingFiles.map((f) => f.replace(/\.xhtml$/, "").replace(/-/g, " ")).join(", ")}`,

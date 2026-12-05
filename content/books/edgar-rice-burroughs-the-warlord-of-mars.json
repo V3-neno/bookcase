@@ -1,0 +1,34 @@
+{
+  "slug": "edgar-rice-burroughs-the-warlord-of-mars",
+  "repo": "edgar-rice-burroughs_the-warlord-of-mars",
+  "title": "The Warlord of Mars",
+  "subtitle": null,
+  "author": "Edgar Rice Burroughs",
+  "abstract": "John Carter, an Earth-man transported to Mars, must rescue his beloved princess from imprisonment in the Martian Temple of the Sun.",
+  "genres": [
+    "Fantasy"
+  ],
+  "subjects": [
+    "Science fiction",
+    "Mars (Planet)--Fiction",
+    "Carter, John (Fictitious character)--Fiction",
+    "Dejah Thoris (Fictitious character)--Fiction"
+  ],
+  "collections": [
+    "Martian"
+  ],
+  "series": {
+    "name": "Martian",
+    "position": 3
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-warlord-of-mars",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/68",
+    "https://books.google.com/books?id=yQYPAAAAIAAJ"
+  ],
+  "fetchedAt": "2026-12-05T16:53:27.736Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

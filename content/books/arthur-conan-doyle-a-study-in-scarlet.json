@@ -1,0 +1,38 @@
+{
+  "slug": "arthur-conan-doyle-a-study-in-scarlet",
+  "repo": "arthur-conan-doyle_a-study-in-scarlet",
+  "title": "A Study in Scarlet",
+  "subtitle": null,
+  "author": "Arthur Conan Doyle",
+  "abstract": "The self-declared world’s first consulting detective unravels a mysterious case of murder and revenge.",
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories",
+    "England--Fiction"
+  ],
+  "collections": [
+    "Sherlock Holmes",
+    "Haycraft-Queen Cornerstones",
+    "Mystery Writers of America Top 100 Mysteries of All Time"
+  ],
+  "series": {
+    "name": "Sherlock Holmes",
+    "position": 1
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/244",
+    "https://catalog.hathitrust.org/Record/008320904"
+  ],
+  "fetchedAt": "2026-12-05T16:53:16.468Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1-1.xhtml"
+  ]
+}

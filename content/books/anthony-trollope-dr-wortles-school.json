@@ -1,0 +1,33 @@
+{
+  "slug": "anthony-trollope-dr-wortles-school",
+  "repo": "anthony-trollope_dr-wortles-school",
+  "title": "Dr. Wortle’s School",
+  "subtitle": null,
+  "author": "Anthony Trollope",
+  "abstract": "A scandal that threatens the future of an exclusive boys’ school poses a moral dilemma for its headmaster.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "England--Fiction",
+    "Domestic fiction",
+    "Married people--Fiction",
+    "Extortion--Fiction",
+    "Classicists--Fiction",
+    "School principals--Fiction",
+    "Americans--England--Fiction"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/anthony-trollope/dr-wortles-school",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/21847",
+    "https://catalog.hathitrust.org/Record/001187505"
+  ],
+  "fetchedAt": "2026-12-05T16:52:54.847Z",
+  "openingFiles": [
+    "part-1.xhtml",
+    "chapter-1-1.xhtml"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "edgar-rice-burroughs-the-gods-of-mars",
+  "repo": "edgar-rice-burroughs_the-gods-of-mars",
+  "title": "The Gods of Mars",
+  "subtitle": null,
+  "author": "Edgar Rice Burroughs",
+  "abstract": "John Carter returns to Mars to try and determine the fate of his lost love Dejah Thoris.",
+  "genres": [
+    "Fantasy"
+  ],
+  "subjects": [
+    "Carter, John (Fictitious character)--Fiction",
+    "Dejah Thoris (Fictitious character)--Fiction",
+    "Life on other planets--Fiction",
+    "Mars (Planet)--Fiction",
+    "Science fiction"
+  ],
+  "collections": [
+    "Martian"
+  ],
+  "series": {
+    "name": "Martian",
+    "position": 2
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-gods-of-mars",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/64",
+    "https://archive.org/details/godsofmars02burr"
+  ],
+  "fetchedAt": "2026-12-05T16:53:25.781Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

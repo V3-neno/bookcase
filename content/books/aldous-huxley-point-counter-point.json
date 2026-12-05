@@ -1,0 +1,30 @@
+{
+  "slug": "aldous-huxley-point-counter-point",
+  "repo": "aldous-huxley_point-counter-point",
+  "title": "Point Counter Point",
+  "subtitle": null,
+  "author": "Aldous Huxley",
+  "abstract": "Several connected stories are interwoven to create a satirical look at English society.",
+  "genres": [
+    "Fiction",
+    "Satire"
+  ],
+  "subjects": [
+    "Intellectuals--Fiction",
+    "Novelists--Fiction"
+  ],
+  "collections": [
+    "Modern Library’s 100 Best Novels"
+  ],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/aldous-huxley/point-counter-point",
+  "transcriptionSources": [
+    "https://www.fadedpage.com/showbook.php?pid=20221257",
+    "https://archive.org/details/bwb_P8-CBC-731"
+  ],
+  "fetchedAt": "2026-12-05T16:52:23.968Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

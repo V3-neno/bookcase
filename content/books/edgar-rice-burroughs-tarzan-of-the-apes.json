@@ -1,0 +1,37 @@
+{
+  "slug": "edgar-rice-burroughs-tarzan-of-the-apes",
+  "repo": "edgar-rice-burroughs_tarzan-of-the-apes",
+  "title": "Tarzan of the Apes",
+  "subtitle": null,
+  "author": "Edgar Rice Burroughs",
+  "abstract": "An orphan is raised by apes in Africa and goes on various adventures.",
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "subjects": [
+    "Tarzan (Fictitious character)--Fiction",
+    "Africa--Fiction",
+    "Fantasy fiction",
+    "Adventure stories",
+    "British--Africa--Fiction",
+    "Wild men--Fiction"
+  ],
+  "collections": [
+    "Tarzan"
+  ],
+  "series": {
+    "name": "Tarzan",
+    "position": 1
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/tarzan-of-the-apes",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/78",
+    "https://archive.org/details/tarzanoftheapes00burrrich"
+  ],
+  "fetchedAt": "2026-12-05T16:52:52.217Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

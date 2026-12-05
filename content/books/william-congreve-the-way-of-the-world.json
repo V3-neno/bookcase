@@ -1,0 +1,29 @@
+{
+  "slug": "william-congreve-the-way-of-the-world",
+  "repo": "william-congreve_the-way-of-the-world",
+  "title": "The Way of the World",
+  "subtitle": null,
+  "author": "William Congreve",
+  "abstract": "Two lovers are prevented from marrying due to a previous dalliance.",
+  "genres": [
+    "Comedy",
+    "Drama"
+  ],
+  "subjects": [
+    "English drama (Comedy)"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/william-congreve/the-way-of-the-world",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/1292",
+    "https://archive.org/details/afw2050.0001.001.umich.edu"
+  ],
+  "fetchedAt": "2026-12-05T16:53:13.238Z",
+  "openingFiles": [
+    "prologue.xhtml",
+    "dramatis-personae.xhtml",
+    "act-1.xhtml"
+  ]
+}

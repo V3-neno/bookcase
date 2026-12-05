@@ -1,0 +1,32 @@
+{
+  "slug": "guy-de-maupassant-bel-ami-vizetelly-and-company",
+  "repo": "guy-de-maupassant_bel-ami_vizetelly-and-company",
+  "title": "Bel Ami",
+  "subtitle": null,
+  "author": "Guy de Maupassant",
+  "abstract": "A former soldier seduces and manipulates women in order to rise through Parisian society.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Conduct of life--Fiction",
+    "Social classes--Fiction",
+    "Man-woman relationships--Fiction",
+    "Journalists--Fiction",
+    "Seduction--Fiction",
+    "Paris (France)--History--1870-1940--Fiction",
+    "France--Politics and government--1870-1940--Fiction"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/guy-de-maupassant/bel-ami/vizetelly-and-company",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/33928",
+    "https://www.google.com/books/edition/A_ladies_man_tr_from_Bel_ami/IqGirC2izfcC"
+  ],
+  "fetchedAt": "2026-12-05T16:52:43.297Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

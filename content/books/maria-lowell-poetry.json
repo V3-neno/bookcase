@@ -1,0 +1,26 @@
+{
+  "slug": "maria-lowell-poetry",
+  "repo": "maria-lowell_poetry",
+  "title": "Poetry",
+  "subtitle": null,
+  "author": "Maria Lowell",
+  "abstract": "A collection of poetry by abolitionist Maria Lowell, published posthumously.",
+  "genres": [
+    "Poetry"
+  ],
+  "subjects": [
+    "American poetry--19th century"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/maria-lowell/poetry",
+  "transcriptionSources": [
+    "https://search.lib.virginia.edu/sources/uva_library/items/uva-lib:439721",
+    "https://archive.org/details/poemsofmarialowe00lowerich"
+  ],
+  "fetchedAt": "2026-12-05T16:52:53.536Z",
+  "openingFiles": [
+    "poetry.xhtml"
+  ]
+}

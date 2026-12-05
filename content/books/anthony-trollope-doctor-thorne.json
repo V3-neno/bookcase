@@ -1,0 +1,39 @@
+{
+  "slug": "anthony-trollope-doctor-thorne",
+  "repo": "anthony-trollope_doctor-thorne",
+  "title": "Doctor Thorne",
+  "subtitle": null,
+  "author": "Anthony Trollope",
+  "abstract": "A provincial doctor struggles to assist his illegitimately-born niece in achieving a place in local society.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "England--Social life and customs--19th century--Fiction",
+    "Inheritance and succession--Fiction",
+    "Physicians--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Country life--Fiction",
+    "Barsetshire (England: Imaginary place)--Fiction",
+    "Great Britain--History--19th century--Fiction",
+    "Nieces--Fiction"
+  ],
+  "collections": [
+    "Chronicles of Barsetshire"
+  ],
+  "series": {
+    "name": "Chronicles of Barsetshire",
+    "position": 3
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/anthony-trollope/doctor-thorne",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/3166",
+    "https://catalog.hathitrust.org/Record/006061192"
+  ],
+  "fetchedAt": "2026-12-05T16:53:35.528Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

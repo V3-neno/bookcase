@@ -1,0 +1,29 @@
+{
+  "slug": "jack-london-lost-face",
+  "repo": "jack-london_lost-face",
+  "title": "Lost Face",
+  "subtitle": null,
+  "author": "Jack London",
+  "abstract": "A collection of short stories by Jack London.",
+  "genres": [
+    "Fiction",
+    "Shorts"
+  ],
+  "subjects": [
+    "Western stories",
+    "American fiction--20th century",
+    "Adventure stories, American"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/jack-london/lost-face",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/2429",
+    "https://books.google.com/books?id=YGYZAAAAYAAJ"
+  ],
+  "fetchedAt": "2026-12-05T16:52:49.347Z",
+  "openingFiles": [
+    "lost-face.xhtml"
+  ]
+}

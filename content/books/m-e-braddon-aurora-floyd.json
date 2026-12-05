@@ -1,0 +1,31 @@
+{
+  "slug": "m-e-braddon-aurora-floyd",
+  "repo": "m-e-braddon_aurora-floyd",
+  "title": "Aurora Floyd",
+  "subtitle": null,
+  "author": "M. E. Braddon",
+  "abstract": "After her marriage to a Yorkshire landowner, a young woman is oppressed by the consequences of a youthful indiscretion.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "England--Fiction",
+    "Young women--Fiction",
+    "Domestic fiction",
+    "Married women--Fiction",
+    "Bigamy--Fiction",
+    "Extortion--Fiction"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/m-e-braddon/aurora-floyd",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/48020",
+    "https://catalog.hathitrust.org/Record/010936384"
+  ],
+  "fetchedAt": "2026-12-05T16:52:56.869Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

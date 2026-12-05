@@ -1,0 +1,36 @@
+{
+  "slug": "anthony-trollope-barchester-towers",
+  "repo": "anthony-trollope_barchester-towers",
+  "title": "Barchester Towers",
+  "subtitle": null,
+  "author": "Anthony Trollope",
+  "abstract": "The affections of a young widow are at play while rival clerical factions contend for control over church matters in the cathedral city of Barchester.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Barchester (England : Imaginary place)--Fiction",
+    "Domestic fiction",
+    "Clergy--Fiction",
+    "Barsetshire (England: Imaginary place)--Fiction"
+  ],
+  "collections": [
+    "Chronicles of Barsetshire",
+    "The BBC’s 100 Greatest British Novels (2015)"
+  ],
+  "series": {
+    "name": "Chronicles of Barsetshire",
+    "position": 2
+  },
+  "language": "en-GB",
+  "url": "https://standardebooks.org/ebooks/anthony-trollope/barchester-towers",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/3409",
+    "https://archive.org/details/barchestertower00trolgoog",
+    "https://archive.org/details/barchestertowers00troliala"
+  ],
+  "fetchedAt": "2026-12-05T16:53:34.135Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

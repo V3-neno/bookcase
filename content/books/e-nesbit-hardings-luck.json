@@ -1,0 +1,32 @@
+{
+  "slug": "e-nesbit-hardings-luck",
+  "repo": "e-nesbit_hardings-luck",
+  "title": "Harding’s Luck",
+  "subtitle": null,
+  "author": "E. Nesbit",
+  "abstract": "A poor orphan boy accidentally discovers magic which sends him into the past and leads to his recovery of a fortune and a lordly title.",
+  "genres": [
+    "Children’s",
+    "Fantasy"
+  ],
+  "subjects": [
+    "Fantasy fiction"
+  ],
+  "collections": [
+    "House of Arden"
+  ],
+  "series": {
+    "name": "House of Arden",
+    "position": 2
+  },
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/e-nesbit/hardings-luck",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/28725",
+    "https://archive.org/details/hardingsluck00nesbrich"
+  ],
+  "fetchedAt": "2026-12-05T16:52:58.225Z",
+  "openingFiles": [
+    "chapter-1.xhtml"
+  ]
+}

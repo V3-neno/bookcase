@@ -1,0 +1,39 @@
+{
+  "slug": "george-eliot-middlemarch",
+  "repo": "george-eliot_middlemarch",
+  "title": "Middlemarch",
+  "subtitle": "A Study of Provincial Life",
+  "author": "George Eliot",
+  "abstract": "In the neighborhood of a rural English town in the 1830s, several men and women struggle with love, marriage and fortune.",
+  "genres": [
+    "Fiction"
+  ],
+  "subjects": [
+    "Didactic fiction",
+    "City and town life--Fiction",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Married people--Fiction",
+    "Bildungsromans"
+  ],
+  "collections": [
+    "The Guardian’s Best 100 Novels in English (2015)",
+    "The BBC’s 100 Greatest British Novels (2015)",
+    "Encyclopædia Britannica’s Great Books of the Western World",
+    "The Guardian’s 100 Best Novels of All Time (2026)"
+  ],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/george-eliot/middlemarch",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/145",
+    "https://archive.org/details/middlemarchstudy0000elio"
+  ],
+  "fetchedAt": "2026-12-05T16:52:46.694Z",
+  "openingFiles": [
+    "book-1.xhtml",
+    "chapter-1.xhtml"
+  ]
+}

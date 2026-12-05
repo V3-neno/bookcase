@@ -1,0 +1,28 @@
+{
+  "slug": "thomas-paine-essays",
+  "repo": "thomas-paine_essays",
+  "title": "Essays",
+  "subtitle": null,
+  "author": "Thomas Paine",
+  "abstract": "A collection of Thomas Paine’s essays on republicanism, the problems of monarchy, and human rights.",
+  "genres": [
+    "Philosophy"
+  ],
+  "subjects": [
+    "Political science"
+  ],
+  "collections": [],
+  "series": null,
+  "language": "en-US",
+  "url": "https://standardebooks.org/ebooks/thomas-paine/essays",
+  "transcriptionSources": [
+    "https://www.gutenberg.org/ebooks/31270",
+    "https://archive.org/details/writingscollecte01painuoft",
+    "https://archive.org/details/writingscollecte02painuoft",
+    "https://archive.org/details/writingscollecte03painuoft"
+  ],
+  "fetchedAt": "2026-12-05T16:52:29.168Z",
+  "openingFiles": [
+    "common-sense.xhtml"
+  ]
+}
